@@ -1,0 +1,2694 @@
+﻿<!doctype html>
+<html dir="rtl" lang="ar" prefix="og: https://ogp.me/ns#" class="no-js" itemtype="https://schema.org/WebPage" itemscope>
+
+<head>
+    <meta charset="UTF-8">
+    <script>
+        if (navigator.userAgent.match(/MSIE|Internet Explorer/i) || navigator.userAgent.match(/Trident\/7\..*?rv:11/i)) {
+            var href = document.location.href;
+            if (!href.match(/[?&]nowprocket/)) {
+                if (href.indexOf("?") == -1) {
+                    if (href.indexOf("#") == -1) {
+                        document.location.href = href + "?nowprocket=1"
+                    } else {
+                        document.location.href = href.replace("#", "?nowprocket=1#")
+                    }
+                } else {
+                    if (href.indexOf("#") == -1) {
+                        document.location.href = href + "&nowprocket=1"
+                    } else {
+                        document.location.href = href.replace("#", "&nowprocket=1#")
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        class RocketLazyLoadScripts {
+            constructor() {
+                this.v = "1.2.4", this.triggerEvents = ["keydown", "mousedown", "mousemove", "touchmove", "touchstart", "touchend", "wheel"], this.userEventHandler = this._triggerListener.bind(this), this.touchStartHandler = this._onTouchStart.bind(this), this.touchMoveHandler = this._onTouchMove.bind(this), this.touchEndHandler = this._onTouchEnd.bind(this), this.clickHandler = this._onClick.bind(this), this.interceptedClicks = [], window.addEventListener("pageshow", t => {
+                    this.persisted = t.persisted
+                }), window.addEventListener("DOMContentLoaded", () => {
+                    this._preconnect3rdParties()
+                }), this.delayedScripts = {
+                    normal: [],
+                    async: [],
+                    defer: []
+                }, this.trash = [], this.allJQueries = []
+            }
+            _addUserInteractionListener(t) {
+                if (document.hidden) {
+                    t._triggerListener();
+                    return
+                }
+                this.triggerEvents.forEach(e => window.addEventListener(e, t.userEventHandler, {
+                    passive: !0
+                })), window.addEventListener("touchstart", t.touchStartHandler, {
+                    passive: !0
+                }), window.addEventListener("mousedown", t.touchStartHandler), document.addEventListener("visibilitychange", t.userEventHandler)
+            }
+            _removeUserInteractionListener() {
+                this.triggerEvents.forEach(t => window.removeEventListener(t, this.userEventHandler, {
+                    passive: !0
+                })), document.removeEventListener("visibilitychange", this.userEventHandler)
+            }
+            _onTouchStart(t) {
+                "HTML" !== t.target.tagName && (window.addEventListener("touchend", this.touchEndHandler), window.addEventListener("mouseup", this.touchEndHandler), window.addEventListener("touchmove", this.touchMoveHandler, {
+                    passive: !0
+                }), window.addEventListener("mousemove", this.touchMoveHandler), t.target.addEventListener("click", this.clickHandler), this._renameDOMAttribute(t.target, "onclick", "rocket-onclick"), this._pendingClickStarted())
+            }
+            _onTouchMove(t) {
+                window.removeEventListener("touchend", this.touchEndHandler), window.removeEventListener("mouseup", this.touchEndHandler), window.removeEventListener("touchmove", this.touchMoveHandler, {
+                    passive: !0
+                }), window.removeEventListener("mousemove", this.touchMoveHandler), t.target.removeEventListener("click", this.clickHandler), this._renameDOMAttribute(t.target, "rocket-onclick", "onclick"), this._pendingClickFinished()
+            }
+            _onTouchEnd() {
+                window.removeEventListener("touchend", this.touchEndHandler), window.removeEventListener("mouseup", this.touchEndHandler), window.removeEventListener("touchmove", this.touchMoveHandler, {
+                    passive: !0
+                }), window.removeEventListener("mousemove", this.touchMoveHandler)
+            }
+            _onClick(t) {
+                t.target.removeEventListener("click", this.clickHandler), this._renameDOMAttribute(t.target, "rocket-onclick", "onclick"), this.interceptedClicks.push(t), t.preventDefault(), t.stopPropagation(), t.stopImmediatePropagation(), this._pendingClickFinished()
+            }
+            _replayClicks() {
+                window.removeEventListener("touchstart", this.touchStartHandler, {
+                    passive: !0
+                }), window.removeEventListener("mousedown", this.touchStartHandler), this.interceptedClicks.forEach(t => {
+                    t.target.dispatchEvent(new MouseEvent("click", {
+                        view: t.view,
+                        bubbles: !0,
+                        cancelable: !0
+                    }))
+                })
+            }
+            _waitForPendingClicks() {
+                return new Promise(t => {
+                    this._isClickPending ? this._pendingClickFinished = t : t()
+                })
+            }
+            _pendingClickStarted() {
+                this._isClickPending = !0
+            }
+            _pendingClickFinished() {
+                this._isClickPending = !1
+            }
+            _renameDOMAttribute(t, e, r) {
+                t.hasAttribute && t.hasAttribute(e) && (event.target.setAttribute(r, event.target.getAttribute(e)), event.target.removeAttribute(e))
+            }
+            _triggerListener() {
+                this._removeUserInteractionListener(this), "loading" === document.readyState ? document.addEventListener("DOMContentLoaded", this._loadEverythingNow.bind(this)) : this._loadEverythingNow()
+            }
+            _preconnect3rdParties() {
+                let t = [];
+                document.querySelectorAll("script[type=rocketlazyloadscript][data-rocket-src]").forEach(e => {
+                    let r = e.getAttribute("data-rocket-src");
+                    if (r && 0 !== r.indexOf("data:")) {
+                        0 === r.indexOf("//") && (r = location.protocol + r);
+                        try {
+                            let i = new URL(r).origin;
+                            i !== location.origin && t.push({
+                                src: i,
+                                crossOrigin: e.crossOrigin || "module" === e.getAttribute("data-rocket-type")
+                            })
+                        } catch (n) {}
+                    }
+                }), t = [...new Map(t.map(t => [JSON.stringify(t), t])).values()], this._batchInjectResourceHints(t, "preconnect")
+            }
+            async _loadEverythingNow() {
+                this.lastBreath = Date.now(), this._delayEventListeners(), this._delayJQueryReady(this), this._handleDocumentWrite(), this._registerAllDelayedScripts(), this._preloadAllScripts(), await this._loadScriptsFromList(this.delayedScripts.normal), await this._loadScriptsFromList(this.delayedScripts.defer), await this._loadScriptsFromList(this.delayedScripts.async);
+                try {
+                    await this._triggerDOMContentLoaded(), await this._pendingWebpackRequests(this), await this._triggerWindowLoad()
+                } catch (t) {
+                    console.error(t)
+                }
+                window.dispatchEvent(new Event("rocket-allScriptsLoaded")), this._waitForPendingClicks().then(() => {
+                    this._replayClicks()
+                }), this._emptyTrash()
+            }
+            _registerAllDelayedScripts() {
+                document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(t => {
+                    t.hasAttribute("data-rocket-src") ? t.hasAttribute("async") && !1 !== t.async ? this.delayedScripts.async.push(t) : t.hasAttribute("defer") && !1 !== t.defer || "module" === t.getAttribute("data-rocket-type") ? this.delayedScripts.defer.push(t) : this.delayedScripts.normal.push(t) : this.delayedScripts.normal.push(t)
+                })
+            }
+            async _transformScript(t) {
+                if (await this._littleBreath(), !0 === t.noModule && "noModule" in HTMLScriptElement.prototype) {
+                    t.setAttribute("data-rocket-status", "skipped");
+                    return
+                }
+                return new Promise(navigator.userAgent.indexOf("Firefox/") > 0 || "" === navigator.vendor ? e => {
+                    let r = document.createElement("script");
+                    [...t.attributes].forEach(t => {
+                        let e = t.nodeName;
+                        "type" !== e && ("data-rocket-type" === e && (e = "type"), "data-rocket-src" === e && (e = "src"), r.setAttribute(e, t.nodeValue))
+                    }), t.text && (r.text = t.text), r.hasAttribute("src") ? (r.addEventListener("load", e), r.addEventListener("error", e)) : (r.text = t.text, e());
+                    try {
+                        t.parentNode.replaceChild(r, t)
+                    } catch (i) {
+                        e()
+                    }
+                } : e => {
+                    function r() {
+                        t.setAttribute("data-rocket-status", "failed"), e()
+                    }
+                    try {
+                        let i = t.getAttribute("data-rocket-type"),
+                            n = t.getAttribute("data-rocket-src");
+                        i ? (t.type = i, t.removeAttribute("data-rocket-type")) : t.removeAttribute("type"), t.addEventListener("load", function r() {
+                            t.setAttribute("data-rocket-status", "executed"), e()
+                        }), t.addEventListener("error", r), n ? (t.removeAttribute("data-rocket-src"), t.src = n) : t.src = "data:text/javascript;base64," + window.btoa(unescape(encodeURIComponent(t.text)))
+                    } catch (s) {
+                        r()
+                    }
+                })
+            }
+            async _loadScriptsFromList(t) {
+                let e = t.shift();
+                return e && e.isConnected ? (await this._transformScript(e), this._loadScriptsFromList(t)) : Promise.resolve()
+            }
+            _preloadAllScripts() {
+                this._batchInjectResourceHints([...this.delayedScripts.normal, ...this.delayedScripts.defer, ...this.delayedScripts.async], "preload")
+            }
+            _batchInjectResourceHints(t, e) {
+                var r = document.createDocumentFragment();
+                t.forEach(t => {
+                    let i = t.getAttribute && t.getAttribute("data-rocket-src") || t.src;
+                    if (i) {
+                        let n = document.createElement("link");
+                        n.href = i, n.rel = e, "preconnect" !== e && (n.as = "script"), t.getAttribute && "module" === t.getAttribute("data-rocket-type") && (n.crossOrigin = !0), t.crossOrigin && (n.crossOrigin = t.crossOrigin), t.integrity && (n.integrity = t.integrity), r.appendChild(n), this.trash.push(n)
+                    }
+                }), document.head.appendChild(r)
+            }
+            _delayEventListeners() {
+                let t = {};
+
+                function e(e, r) {
+                    ! function e(r) {
+                        !t[r] && (t[r] = {
+                            originalFunctions: {
+                                add: r.addEventListener,
+                                remove: r.removeEventListener
+                            },
+                            eventsToRewrite: []
+                        }, r.addEventListener = function() {
+                            arguments[0] = i(arguments[0]), t[r].originalFunctions.add.apply(r, arguments)
+                        }, r.removeEventListener = function() {
+                            arguments[0] = i(arguments[0]), t[r].originalFunctions.remove.apply(r, arguments)
+                        });
+
+                        function i(e) {
+                            return t[r].eventsToRewrite.indexOf(e) >= 0 ? "rocket-" + e : e
+                        }
+                    }(e), t[e].eventsToRewrite.push(r)
+                }
+
+                function r(t, e) {
+                    let r = t[e];
+                    Object.defineProperty(t, e, {
+                        get: () => r || function() {},
+                        set(i) {
+                            t["rocket" + e] = r = i
+                        }
+                    })
+                }
+                e(document, "DOMContentLoaded"), e(window, "DOMContentLoaded"), e(window, "load"), e(window, "pageshow"), e(document, "readystatechange"), r(document, "onreadystatechange"), r(window, "onload"), r(window, "onpageshow")
+            }
+            _delayJQueryReady(t) {
+                let e;
+
+                function r(t) {
+                    return t.split(" ").map(t => "load" === t || 0 === t.indexOf("load.") ? "rocket-jquery-load" : t).join(" ")
+                }
+
+                function i(i) {
+                    if (i && i.fn && !t.allJQueries.includes(i)) {
+                        i.fn.ready = i.fn.init.prototype.ready = function(e) {
+                            return t.domReadyFired ? e.bind(document)(i) : document.addEventListener("rocket-DOMContentLoaded", () => e.bind(document)(i)), i([])
+                        };
+                        let n = i.fn.on;
+                        i.fn.on = i.fn.init.prototype.on = function() {
+                            return this[0] === window && ("string" == typeof arguments[0] || arguments[0] instanceof String ? arguments[0] = r(arguments[0]) : "object" == typeof arguments[0] && Object.keys(arguments[0]).forEach(t => {
+                                let e = arguments[0][t];
+                                delete arguments[0][t], arguments[0][r(t)] = e
+                            })), n.apply(this, arguments), this
+                        }, t.allJQueries.push(i)
+                    }
+                    e = i
+                }
+                i(window.jQuery), Object.defineProperty(window, "jQuery", {
+                    get: () => e,
+                    set(t) {
+                        i(t)
+                    }
+                })
+            }
+            async _pendingWebpackRequests(t) {
+                let e = document.querySelector("script[data-webpack]");
+                async function r() {
+                    return new Promise(t => {
+                        e.addEventListener("load", t), e.addEventListener("error", t)
+                    })
+                }
+                e && (await r(), await t._requestAnimFrame(), await t._pendingWebpackRequests(t))
+            }
+            async _triggerDOMContentLoaded() {
+                this.domReadyFired = !0, await this._littleBreath(), document.dispatchEvent(new Event("rocket-DOMContentLoaded")), await this._littleBreath(), window.dispatchEvent(new Event("rocket-DOMContentLoaded")), await this._littleBreath(), document.dispatchEvent(new Event("rocket-readystatechange")), await this._littleBreath(), document.rocketonreadystatechange && document.rocketonreadystatechange()
+            }
+            async _triggerWindowLoad() {
+                await this._littleBreath(), window.dispatchEvent(new Event("rocket-load")), await this._littleBreath(), window.rocketonload && window.rocketonload(), await this._littleBreath(), this.allJQueries.forEach(t => t(window).trigger("rocket-jquery-load")), await this._littleBreath();
+                let t = new Event("rocket-pageshow");
+                t.persisted = this.persisted, window.dispatchEvent(t), await this._littleBreath(), window.rocketonpageshow && window.rocketonpageshow({
+                    persisted: this.persisted
+                })
+            }
+            _handleDocumentWrite() {
+                let t = new Map;
+                document.write = document.writeln = function(e) {
+                    let r = document.currentScript;
+                    r || console.error("WPRocket unable to document.write this: " + e);
+                    let i = document.createRange(),
+                        n = r.parentElement,
+                        s = t.get(r);
+                    void 0 === s && (s = r.nextSibling, t.set(r, s));
+                    let a = document.createDocumentFragment();
+                    i.setStart(a, 0), a.appendChild(i.createContextualFragment(e)), n.insertBefore(a, s)
+                }
+            }
+            async _littleBreath() {
+                Date.now() - this.lastBreath > 45 && (await this._requestAnimFrame(), this.lastBreath = Date.now())
+            }
+            async _requestAnimFrame() {
+                return document.hidden ? new Promise(t => setTimeout(t)) : new Promise(t => requestAnimationFrame(t))
+            }
+            _emptyTrash() {
+                this.trash.forEach(t => t.remove())
+            }
+            static run() {
+                let t = new RocketLazyLoadScripts;
+                t._addUserInteractionListener(t)
+            }
+        }
+        RocketLazyLoadScripts.run();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+
+    <!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+    <title>الذبحة الصدرية | دكتورعمر الطحان استشاري القلب والأوعية الدموية</title>
+    <meta name="description" content="الذبحة الصدرية هي نوع من الألم في الصدر والذي ينتج من قلة تدفق الدم الى القلب. نقص تدفق الدم الى القلب يعني أن عضلة القلب لا تحصل على القدر الكافي من الأكسجين." />
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
+    <link rel="canonical" href="%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="الذبحة الصدرية | دكتورعمر الطحان استشاري القلب والأوعية الدموية" />
+    <meta property="og:description" content="الذبحة الصدرية هي نوع من الألم في الصدر والذي ينتج من قلة تدفق الدم الى القلب. نقص تدفق الدم الى القلب يعني أن عضلة القلب لا تحصل على القدر الكافي من الأكسجين." />
+    <meta property="og:url" content="%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/" />
+    <meta property="og:site_name" content="دكتورعمر الطحان استشاري القلب والأوعية الدموية" />
+    <meta property="article:publisher" content="https://www.facebook.com/dr.fouad3" />
+    <meta property="og:updated_time" content="2020-06-03T00:23:29+00:00" />
+    <meta property="article:published_time" content="2020-03-14T14:29:03+00:00" />
+    <meta property="article:modified_time" content="2020-06-03T00:23:29+00:00" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="الذبحة الصدرية | دكتورعمر الطحان استشاري القلب والأوعية الدموية" />
+    <meta name="twitter:description" content="الذبحة الصدرية هي نوع من الألم في الصدر والذي ينتج من قلة تدفق الدم الى القلب. نقص تدفق الدم الى القلب يعني أن عضلة القلب لا تحصل على القدر الكافي من الأكسجين." />
+    <meta name="twitter:label1" content="Time to read" />
+    <meta name="twitter:data1" content="Less than a minute" />
+    <script type="application/ld+json" class="rank-math-schema">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "Place",
+                "@id": "#place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "34\u0623 \u0634\u0627\u0631\u0639 \u0627\u0644\u062d\u062c\u0627\u0632, \u0628\u0631\u062c \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u064a\u0646,\u0627\u0645\u0627\u0645 \u0645\u062d\u0643\u0645\u0629, \u0642\u0633\u0645 \u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629, \u0645\u062d\u0627\u0641\u0638\u0629 \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
+                    "addressRegion": "\u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
+                    "addressCountry": "Egypt"
+                }
+            }, {
+                "@type": ["MedicalClinic", "Organization"],
+                "@id": "#organization",
+                "name": "\u062f\u0643\u062a\u0648\u0631 \u0645\u062d\u0645\u062f \u0641\u0624\u0627\u062f \u0627\u0633\u062a\u0634\u0627\u0631\u064a \u0627\u0644\u0642\u0644\u0628 \u0648\u0627\u0644\u0623\u0648\u0639\u064a\u0629 \u0627\u0644\u062f\u0645\u0648\u064a\u0629",
+                "url": "https://dr-fouad.com",
+                "sameAs": ["https://www.facebook.com/dr.fouad3"],
+                "email": "Mohamed Elmasoudi",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "34\u0623 \u0634\u0627\u0631\u0639 \u0627\u0644\u062d\u062c\u0627\u0632, \u0628\u0631\u062c \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u064a\u0646,\u0627\u0645\u0627\u0645 \u0645\u062d\u0643\u0645\u0629, \u0642\u0633\u0645 \u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629, \u0645\u062d\u0627\u0641\u0638\u0629 \u0627\u0644\u0642\u0627\u0647\u0631\u0629",
+                    "addressRegion": "\u0645\u0635\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
+                    "addressCountry": "Egypt"
+                },
+                "logo": {
+                    "@type": "ImageObject",
+                    "@id": "#logo",
+                    "url": "wp-content/uploads/2021/03/120705607_621623031849633_184207542486653161_n.png",
+                    "contentUrl": "wp-content/uploads/2021/03/120705607_621623031849633_184207542486653161_n.png",
+                    "caption": "\u062f\u0643\u062a\u0648\u0631 \u0645\u062d\u0645\u062f \u0641\u0624\u0627\u062f \u0627\u0633\u062a\u0634\u0627\u0631\u064a \u0627\u0644\u0642\u0644\u0628 \u0648\u0627\u0644\u0623\u0648\u0639\u064a\u0629 \u0627\u0644\u062f\u0645\u0648\u064a\u0629",
+                    "inLanguage": "ar",
+                    "width": "150",
+                    "height": "125"
+                },
+                "openingHours": ["Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday 09:00-23:00"],
+                "location": {
+                    "@id": "#place"
+                },
+                "image": {
+                    "@id": "#logo"
+                },
+                "telephone": "+201063443536"
+            }, {
+                "@type": "WebSite",
+                "@id": "#website",
+                "url": "https://dr-fouad.com",
+                "name": "\u062f\u0643\u062a\u0648\u0631 \u0645\u062d\u0645\u062f \u0641\u0624\u0627\u062f \u0627\u0633\u062a\u0634\u0627\u0631\u064a \u0627\u0644\u0642\u0644\u0628 \u0648\u0627\u0644\u0623\u0648\u0639\u064a\u0629 \u0627\u0644\u062f\u0645\u0648\u064a\u0629",
+                "publisher": {
+                    "@id": "#organization"
+                },
+                "inLanguage": "ar"
+            }, {
+                "@type": "WebPage",
+                "@id": "%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/#webpage",
+                "url": "%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/",
+                "name": "\u0627\u0644\u0630\u0628\u062d\u0629 \u0627\u0644\u0635\u062f\u0631\u064a\u0629 | \u062f\u0643\u062a\u0648\u0631 \u0645\u062d\u0645\u062f \u0641\u0624\u0627\u062f \u0627\u0633\u062a\u0634\u0627\u0631\u064a \u0627\u0644\u0642\u0644\u0628 \u0648\u0627\u0644\u0623\u0648\u0639\u064a\u0629 \u0627\u0644\u062f\u0645\u0648\u064a\u0629",
+                "datePublished": "2020-03-14T14:29:03+00:00",
+                "dateModified": "2020-06-03T00:23:29+00:00",
+                "isPartOf": {
+                    "@id": "#website"
+                },
+                "inLanguage": "ar"
+            }, {
+                "@type": "Person",
+                "@id": "author/fouad/",
+                "name": "Dr. Mohamed Fouad",
+                "url": "author/fouad/",
+                "image": {
+                    "@type": "ImageObject",
+                    "@id": "https://secure.gravatar.com/avatar/18f7111cac7421f58ab127254bada2bb9327ea0ba79bcd368a119c084c2a028b?s=96&amp;d=mm&amp;r=g",
+                    "url": "https://secure.gravatar.com/avatar/18f7111cac7421f58ab127254bada2bb9327ea0ba79bcd368a119c084c2a028b?s=96&amp;d=mm&amp;r=g",
+                    "caption": "Dr. Mohamed Fouad",
+                    "inLanguage": "ar"
+                },
+                "worksFor": {
+                    "@id": "#organization"
+                }
+            }, {
+                "@type": "Article",
+                "headline": "\u0627\u0644\u0630\u0628\u062d\u0629 \u0627\u0644\u0635\u062f\u0631\u064a\u0629 | \u062f\u0643\u062a\u0648\u0631 \u0645\u062d\u0645\u062f \u0641\u0624\u0627\u062f \u0627\u0633\u062a\u0634\u0627\u0631\u064a \u0627\u0644\u0642\u0644\u0628 \u0648\u0627\u0644\u0623\u0648\u0639\u064a\u0629 \u0627\u0644\u062f\u0645\u0648\u064a\u0629",
+                "datePublished": "2020-03-14T14:29:03+00:00",
+                "dateModified": "2020-06-03T00:23:29+00:00",
+                "author": {
+                    "@id": "author/fouad/",
+                    "name": "Dr. Mohamed Fouad"
+                },
+                "publisher": {
+                    "@id": "#organization"
+                },
+                "description": "\u0627\u0644\u0630\u0628\u062d\u0629 \u0627\u0644\u0635\u062f\u0631\u064a\u0629 \u0647\u064a \u0646\u0648\u0639 \u0645\u0646 \u0627\u0644\u0623\u0644\u0645 \u0641\u064a \u0627\u0644\u0635\u062f\u0631 \u0648\u0627\u0644\u0630\u064a \u064a\u0646\u062a\u062c \u0645\u0646 \u0642\u0644\u0629 \u062a\u062f\u0641\u0642 \u0627\u0644\u062f\u0645 \u0627\u0644\u0649 \u0627\u0644\u0642\u0644\u0628. \u0646\u0642\u0635 \u062a\u062f\u0641\u0642 \u0627\u0644\u062f\u0645 \u0627\u0644\u0649 \u0627\u0644\u0642\u0644\u0628 \u064a\u0639\u0646\u064a \u0623\u0646 \u0639\u0636\u0644\u0629 \u0627\u0644\u0642\u0644\u0628 \u0644\u0627 \u062a\u062d\u0635\u0644 \u0639\u0644\u0649 \u0627\u0644\u0642\u062f\u0631 \u0627\u0644\u0643\u0627\u0641\u064a \u0645\u0646 \u0627\u0644\u0623\u0643\u0633\u062c\u064a\u0646.",
+                "name": "\u0627\u0644\u0630\u0628\u062d\u0629 \u0627\u0644\u0635\u062f\u0631\u064a\u0629 | \u062f\u0643\u062a\u0648\u0631 \u0645\u062d\u0645\u062f \u0641\u0624\u0627\u062f \u0627\u0633\u062a\u0634\u0627\u0631\u064a \u0627\u0644\u0642\u0644\u0628 \u0648\u0627\u0644\u0623\u0648\u0639\u064a\u0629 \u0627\u0644\u062f\u0645\u0648\u064a\u0629",
+                "@id": "%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/#richSnippet",
+                "isPartOf": {
+                    "@id": "%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/#webpage"
+                },
+                "inLanguage": "ar",
+                "mainEntityOfPage": {
+                    "@id": "%d8%a7%d9%84%d8%b0%d8%a8%d8%ad%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d8%b1%d9%8a%d8%a9/#webpage"
+                }
+            }]
+        }
+    </script>
+    <!-- /Rank Math WordPress SEO plugin -->
+
+
+    <link rel="alternate" type="application/rss+xml" title="دكتورعمر الطحان استشاري القلب والأوعية الدموية &laquo; الخلاصة" href="feed/" />
+    <link rel="alternate" type="application/rss+xml" title="دكتورعمر الطحان استشاري القلب والأوعية الدموية &laquo; خلاصة التعليقات" href="comments/feed/" />
+    <script type="rocketlazyloadscript">document.documentElement.classList.remove( 'no-js' );</script>
+    <link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdr-fouad.com%2F%25d8%25a7%25d9%2584%25d8%25b0%25d8%25a8%25d8%25ad%25d8%25a9-%25d8%25a7%25d9%2584%25d8%25b5%25d8%25af%25d8%25b1%25d9%258a%25d8%25a9%2F"
+    />
+    <link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdr-fouad.com%2F%25d8%25a7%25d9%2584%25d8%25b0%25d8%25a8%25d8%25ad%25d8%25a9-%25d8%25a7%25d9%2584%25d8%25b5%25d8%25af%25d8%25b1%25d9%258a%25d8%25a9%2F&#038;format=xml"
+    />
+    <style id='wp-img-auto-sizes-contain-inline-css'>
+        img:is([sizes=auto i], [sizes^="auto," i]) {
+            contain-intrinsic-size: 3000px 1500px
+        }
+
+        /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+    </style>
+    <link data-minify="1" rel='stylesheet' id='structured-content-frontend-css' href='wp-content/cache/min/1/wp-content/plugins/structured-content/dist/blocks.style.build.css?ver=1677775743' media='all' />
+    <style id='wp-emoji-styles-inline-css'>
+        img.wp-smiley,
+        img.emoji {
+            display: inline !important;
+            border: none !important;
+            box-shadow: none !important;
+            height: 1em !important;
+            width: 1em !important;
+            margin: 0 0.07em !important;
+            vertical-align: -0.1em !important;
+            background: none !important;
+            padding: 0 !important;
+        }
+
+        /*# sourceURL=wp-emoji-styles-inline-css */
+    </style>
+    <link rel='stylesheet' id='wp-block-library-rtl-css' href='wp-includes/css/dist/block-library/style-rtl.min.css?ver=6.9' media='all' />
+    <style id='global-styles-inline-css'>
+        :root {
+            --wp--preset--aspect-ratio--square: 1;
+            --wp--preset--aspect-ratio--4-3: 4/3;
+            --wp--preset--aspect-ratio--3-4: 3/4;
+            --wp--preset--aspect-ratio--3-2: 3/2;
+            --wp--preset--aspect-ratio--2-3: 2/3;
+            --wp--preset--aspect-ratio--16-9: 16/9;
+            --wp--preset--aspect-ratio--9-16: 9/16;
+            --wp--preset--color--black: #000000;
+            --wp--preset--color--cyan-bluish-gray: #abb8c3;
+            --wp--preset--color--white: #ffffff;
+            --wp--preset--color--pale-pink: #f78da7;
+            --wp--preset--color--vivid-red: #cf2e2e;
+            --wp--preset--color--luminous-vivid-orange: #ff6900;
+            --wp--preset--color--luminous-vivid-amber: #fcb900;
+            --wp--preset--color--light-green-cyan: #7bdcb5;
+            --wp--preset--color--vivid-green-cyan: #00d084;
+            --wp--preset--color--pale-cyan-blue: #8ed1fc;
+            --wp--preset--color--vivid-cyan-blue: #0693e3;
+            --wp--preset--color--vivid-purple: #9b51e0;
+            --wp--preset--color--theme-palette-1: #2B6CB0;
+            --wp--preset--color--theme-palette-2: #215387;
+            --wp--preset--color--theme-palette-3: #1A202C;
+            --wp--preset--color--theme-palette-4: #2D3748;
+            --wp--preset--color--theme-palette-5: #4A5568;
+            --wp--preset--color--theme-palette-6: #718096;
+            --wp--preset--color--theme-palette-7: #EDF2F7;
+            --wp--preset--color--theme-palette-8: #F7FAFC;
+            --wp--preset--color--theme-palette-9: #ffffff;
+            --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg, rgb(6, 147, 227) 0%, rgb(155, 81, 224) 100%);
+            --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg, rgb(122, 220, 180) 0%, rgb(0, 208, 130) 100%);
+            --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg, rgb(252, 185, 0) 0%, rgb(255, 105, 0) 100%);
+            --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg, rgb(255, 105, 0) 0%, rgb(207, 46, 46) 100%);
+            --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg, rgb(238, 238, 238) 0%, rgb(169, 184, 195) 100%);
+            --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg, rgb(74, 234, 220) 0%, rgb(151, 120, 209) 20%, rgb(207, 42, 186) 40%, rgb(238, 44, 130) 60%, rgb(251, 105, 98) 80%, rgb(254, 248, 76) 100%);
+            --wp--preset--gradient--blush-light-purple: linear-gradient(135deg, rgb(255, 206, 236) 0%, rgb(152, 150, 240) 100%);
+            --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg, rgb(254, 205, 165) 0%, rgb(254, 45, 45) 50%, rgb(107, 0, 62) 100%);
+            --wp--preset--gradient--luminous-dusk: linear-gradient(135deg, rgb(255, 203, 112) 0%, rgb(199, 81, 192) 50%, rgb(65, 88, 208) 100%);
+            --wp--preset--gradient--pale-ocean: linear-gradient(135deg, rgb(255, 245, 203) 0%, rgb(182, 227, 212) 50%, rgb(51, 167, 181) 100%);
+            --wp--preset--gradient--electric-grass: linear-gradient(135deg, rgb(202, 248, 128) 0%, rgb(113, 206, 126) 100%);
+            --wp--preset--gradient--midnight: linear-gradient(135deg, rgb(2, 3, 129) 0%, rgb(40, 116, 252) 100%);
+            --wp--preset--font-size--small: 14px;
+            --wp--preset--font-size--medium: 24px;
+            --wp--preset--font-size--large: 32px;
+            --wp--preset--font-size--x-large: 42px;
+            --wp--preset--font-size--larger: 40px;
+            --wp--preset--spacing--20: 0.44rem;
+            --wp--preset--spacing--30: 0.67rem;
+            --wp--preset--spacing--40: 1rem;
+            --wp--preset--spacing--50: 1.5rem;
+            --wp--preset--spacing--60: 2.25rem;
+            --wp--preset--spacing--70: 3.38rem;
+            --wp--preset--spacing--80: 5.06rem;
+            --wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);
+            --wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);
+            --wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);
+            --wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);
+            --wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);
+        }
+
+        :where(.is-layout-flex) {
+            gap: 0.5em;
+        }
+
+        :where(.is-layout-grid) {
+            gap: 0.5em;
+        }
+
+        body .is-layout-flex {
+            display: flex;
+        }
+
+        .is-layout-flex {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .is-layout-flex> :is(*, div) {
+            margin: 0;
+        }
+
+        body .is-layout-grid {
+            display: grid;
+        }
+
+        .is-layout-grid> :is(*, div) {
+            margin: 0;
+        }
+
+        :where(.wp-block-columns.is-layout-flex) {
+            gap: 2em;
+        }
+
+        :where(.wp-block-columns.is-layout-grid) {
+            gap: 2em;
+        }
+
+        :where(.wp-block-post-template.is-layout-flex) {
+            gap: 1.25em;
+        }
+
+        :where(.wp-block-post-template.is-layout-grid) {
+            gap: 1.25em;
+        }
+
+        .has-black-color {
+            color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-color {
+            color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-color {
+            color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-color {
+            color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-color {
+            color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-color {
+            color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-color {
+            color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-color {
+            color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-color {
+            color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-color {
+            color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-color {
+            color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-color {
+            color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-black-background-color {
+            background-color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-background-color {
+            background-color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-background-color {
+            background-color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-background-color {
+            background-color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-background-color {
+            background-color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-background-color {
+            background-color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-background-color {
+            background-color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-background-color {
+            background-color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-background-color {
+            background-color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-background-color {
+            background-color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-background-color {
+            background-color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-background-color {
+            background-color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-black-border-color {
+            border-color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-border-color {
+            border-color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-border-color {
+            border-color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-border-color {
+            border-color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-border-color {
+            border-color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-border-color {
+            border-color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-border-color {
+            border-color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-border-color {
+            border-color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-border-color {
+            border-color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-border-color {
+            border-color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-border-color {
+            border-color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-border-color {
+            border-color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-vivid-cyan-blue-to-vivid-purple-gradient-background {
+            background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;
+        }
+
+        .has-light-green-cyan-to-vivid-green-cyan-gradient-background {
+            background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;
+        }
+
+        .has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background {
+            background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-orange-to-vivid-red-gradient-background {
+            background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;
+        }
+
+        .has-very-light-gray-to-cyan-bluish-gray-gradient-background {
+            background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;
+        }
+
+        .has-cool-to-warm-spectrum-gradient-background {
+            background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;
+        }
+
+        .has-blush-light-purple-gradient-background {
+            background: var(--wp--preset--gradient--blush-light-purple) !important;
+        }
+
+        .has-blush-bordeaux-gradient-background {
+            background: var(--wp--preset--gradient--blush-bordeaux) !important;
+        }
+
+        .has-luminous-dusk-gradient-background {
+            background: var(--wp--preset--gradient--luminous-dusk) !important;
+        }
+
+        .has-pale-ocean-gradient-background {
+            background: var(--wp--preset--gradient--pale-ocean) !important;
+        }
+
+        .has-electric-grass-gradient-background {
+            background: var(--wp--preset--gradient--electric-grass) !important;
+        }
+
+        .has-midnight-gradient-background {
+            background: var(--wp--preset--gradient--midnight) !important;
+        }
+
+        .has-small-font-size {
+            font-size: var(--wp--preset--font-size--small) !important;
+        }
+
+        .has-medium-font-size {
+            font-size: var(--wp--preset--font-size--medium) !important;
+        }
+
+        .has-large-font-size {
+            font-size: var(--wp--preset--font-size--large) !important;
+        }
+
+        .has-x-large-font-size {
+            font-size: var(--wp--preset--font-size--x-large) !important;
+        }
+
+        /*# sourceURL=global-styles-inline-css */
+    </style>
+
+    <style id='classic-theme-styles-inline-css'>
+        /*! This file is auto-generated */
+
+        .wp-block-button__link {
+            color: #fff;
+            background-color: #32373c;
+            border-radius: 9999px;
+            box-shadow: none;
+            text-decoration: none;
+            padding: calc(.667em + 2px) calc(1.333em + 2px);
+            font-size: 1.125em
+        }
+
+        .wp-block-file__button {
+            background: #32373c;
+            color: #fff;
+            text-decoration: none
+        }
+
+        /*# sourceURL=/wp-includes/css/classic-themes.min.css */
+    </style>
+    <link rel='stylesheet' id='ez-toc-css' href='wp-content/plugins/easy-table-of-contents/assets/css/screen.min.css?ver=2.0.76' media='all' />
+    <style id='ez-toc-inline-css'>
+        div#ez-toc-container .ez-toc-title {
+            font-size: 120%;
+        }
+
+        div#ez-toc-container .ez-toc-title {
+            font-weight: 500;
+        }
+
+        div#ez-toc-container ul li,
+        div#ez-toc-container ul li a {
+            font-size: 95%;
+        }
+
+        div#ez-toc-container ul li,
+        div#ez-toc-container ul li a {
+            font-weight: 500;
+        }
+
+        div#ez-toc-container nav ul ul li {
+            font-size: 90%;
+        }
+
+        .ez-toc-container-direction {
+            direction: rtl;
+        }
+
+        .ez-toc-counter-rtl ul {
+            direction: rtl;
+            counter-reset: item-level1, item-level2, item-level3, item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-counter-rtl ul ul {
+            direction: rtl;
+            counter-reset: item-level2, item-level3, item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-counter-rtl ul ul ul {
+            direction: rtl;
+            counter-reset: item-level3, item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-counter-rtl ul ul ul ul {
+            direction: rtl;
+            counter-reset: item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-counter-rtl ul ul ul ul ul {
+            direction: rtl;
+            counter-reset: item-level5, item-level6;
+        }
+
+        .ez-toc-counter-rtl ul ul ul ul ul ul {
+            direction: rtl;
+            counter-reset: item-level6;
+        }
+
+        .ez-toc-counter-rtl ul li {
+            counter-increment: item-level1;
+        }
+
+        .ez-toc-counter-rtl ul ul li {
+            counter-increment: item-level2;
+        }
+
+        .ez-toc-counter-rtl ul ul ul li {
+            counter-increment: item-level3;
+        }
+
+        .ez-toc-counter-rtl ul ul ul ul li {
+            counter-increment: item-level4;
+        }
+
+        .ez-toc-counter-rtl ul ul ul ul ul li {
+            counter-increment: item-level5;
+        }
+
+        .ez-toc-counter-rtl ul ul ul ul ul ul li {
+            counter-increment: item-level6;
+        }
+
+        .ez-toc-counter-rtl nav ul li a::before {
+            content: counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-counter-rtl nav ul ul li a::before {
+            content: counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-counter-rtl nav ul ul ul li a::before {
+            content: counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-counter-rtl nav ul ul ul ul li a::before {
+            content: counter(item-level4, decimal) "." counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-counter-rtl nav ul ul ul ul ul li a::before {
+            content: counter(item-level5, decimal) "." counter(item-level4, decimal) "." counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-counter-rtl nav ul ul ul ul ul ul li a::before {
+            content: counter(item-level6, decimal) "." counter(item-level5, decimal) "." counter(item-level4, decimal) "." counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-widget-direction {
+            direction: rtl;
+        }
+
+        .ez-toc-widget-container-rtl ul {
+            direction: rtl;
+            counter-reset: item-level1, item-level2, item-level3, item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-widget-container-rtl ul ul {
+            direction: rtl;
+            counter-reset: item-level2, item-level3, item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul {
+            direction: rtl;
+            counter-reset: item-level3, item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul ul {
+            direction: rtl;
+            counter-reset: item-level4, item-level5, item-level6;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul ul ul {
+            direction: rtl;
+            counter-reset: item-level5, item-level6;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul ul ul ul {
+            direction: rtl;
+            counter-reset: item-level6;
+        }
+
+        .ez-toc-widget-container-rtl ul li {
+            counter-increment: item-level1;
+        }
+
+        .ez-toc-widget-container-rtl ul ul li {
+            counter-increment: item-level2;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul li {
+            counter-increment: item-level3;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul ul li {
+            counter-increment: item-level4;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul ul ul li {
+            counter-increment: item-level5;
+        }
+
+        .ez-toc-widget-container-rtl ul ul ul ul ul ul li {
+            counter-increment: item-level6;
+        }
+
+        .ez-toc-widget-container-rtl nav ul li a::before {
+            content: counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-widget-container-rtl nav ul ul li a::before {
+            content: counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-widget-container-rtl nav ul ul ul li a::before {
+            content: counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-widget-container-rtl nav ul ul ul ul li a::before {
+            content: counter(item-level4, decimal) "." counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-widget-container-rtl nav ul ul ul ul ul li a::before {
+            content: counter(item-level5, decimal) "." counter(item-level4, decimal) "." counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .ez-toc-widget-container-rtl nav ul ul ul ul ul ul li a::before {
+            content: counter(item-level6, decimal) "." counter(item-level5, decimal) "." counter(item-level4, decimal) "." counter(item-level3, decimal) "." counter(item-level2, decimal) "." counter(item-level1, decimal) '. ';
+            float: right;
+            margin-left: 0.2rem;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        /*# sourceURL=ez-toc-inline-css */
+    </style>
+    <link rel='stylesheet' id='kadence-global-css' href='wp-content/themes/kadence/assets/css/global.min.css?ver=1.1.31' media='all' />
+    <style id='kadence-global-inline-css'>
+        /* Kadence Base CSS */
+
+        :root {
+            --global-palette1: #2B6CB0;
+            --global-palette2: #215387;
+            --global-palette3: #1A202C;
+            --global-palette4: #2D3748;
+            --global-palette5: #4A5568;
+            --global-palette6: #718096;
+            --global-palette7: #EDF2F7;
+            --global-palette8: #F7FAFC;
+            --global-palette9: #ffffff;
+            --global-palette9rgb: 255, 255, 255;
+            --global-palette-highlight: var(--global-palette1);
+            --global-palette-highlight-alt: var(--global-palette2);
+            --global-palette-highlight-alt2: var(--global-palette9);
+            --global-palette-btn-bg: var(--global-palette1);
+            --global-palette-btn-bg-hover: var(--global-palette2);
+            --global-palette-btn: var(--global-palette9);
+            --global-palette-btn-hover: var(--global-palette9);
+            --global-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            --global-heading-font-family: inherit;
+            --global-primary-nav-font-family: Cairo, sans-serif;
+            --global-fallback-font: sans-serif;
+            --global-display-fallback-font: sans-serif;
+            --global-content-width: 1290px;
+            --global-content-narrow-width: 842px;
+            --global-content-edge-padding: 1.5rem;
+            --global-calc-content-width: calc(1290px - var(--global-content-edge-padding) - var(--global-content-edge-padding));
+        }
+
+        .wp-site-blocks {
+            --global-vw: calc( 100vw - ( 0.5 * var(--scrollbar-offset)));
+        }
+
+        :root body.kadence-elementor-colors {
+            --e-global-color-kadence1: var(--global-palette1);
+            --e-global-color-kadence2: var(--global-palette2);
+            --e-global-color-kadence3: var(--global-palette3);
+            --e-global-color-kadence4: var(--global-palette4);
+            --e-global-color-kadence5: var(--global-palette5);
+            --e-global-color-kadence6: var(--global-palette6);
+            --e-global-color-kadence7: var(--global-palette7);
+            --e-global-color-kadence8: var(--global-palette8);
+            --e-global-color-kadence9: var(--global-palette9);
+        }
+
+        :root .has-theme-palette-1-background-color {
+            background-color: var(--global-palette1);
+        }
+
+        :root .has-theme-palette-1-color {
+            color: var(--global-palette1);
+        }
+
+        :root .has-theme-palette-2-background-color {
+            background-color: var(--global-palette2);
+        }
+
+        :root .has-theme-palette-2-color {
+            color: var(--global-palette2);
+        }
+
+        :root .has-theme-palette-3-background-color {
+            background-color: var(--global-palette3);
+        }
+
+        :root .has-theme-palette-3-color {
+            color: var(--global-palette3);
+        }
+
+        :root .has-theme-palette-4-background-color {
+            background-color: var(--global-palette4);
+        }
+
+        :root .has-theme-palette-4-color {
+            color: var(--global-palette4);
+        }
+
+        :root .has-theme-palette-5-background-color {
+            background-color: var(--global-palette5);
+        }
+
+        :root .has-theme-palette-5-color {
+            color: var(--global-palette5);
+        }
+
+        :root .has-theme-palette-6-background-color {
+            background-color: var(--global-palette6);
+        }
+
+        :root .has-theme-palette-6-color {
+            color: var(--global-palette6);
+        }
+
+        :root .has-theme-palette-7-background-color {
+            background-color: var(--global-palette7);
+        }
+
+        :root .has-theme-palette-7-color {
+            color: var(--global-palette7);
+        }
+
+        :root .has-theme-palette-8-background-color {
+            background-color: var(--global-palette8);
+        }
+
+        :root .has-theme-palette-8-color {
+            color: var(--global-palette8);
+        }
+
+        :root .has-theme-palette-9-background-color {
+            background-color: var(--global-palette9);
+        }
+
+        :root .has-theme-palette-9-color {
+            color: var(--global-palette9);
+        }
+
+        :root .has-theme-palette1-background-color {
+            background-color: var(--global-palette1);
+        }
+
+        :root .has-theme-palette1-color {
+            color: var(--global-palette1);
+        }
+
+        :root .has-theme-palette2-background-color {
+            background-color: var(--global-palette2);
+        }
+
+        :root .has-theme-palette2-color {
+            color: var(--global-palette2);
+        }
+
+        :root .has-theme-palette3-background-color {
+            background-color: var(--global-palette3);
+        }
+
+        :root .has-theme-palette3-color {
+            color: var(--global-palette3);
+        }
+
+        :root .has-theme-palette4-background-color {
+            background-color: var(--global-palette4);
+        }
+
+        :root .has-theme-palette4-color {
+            color: var(--global-palette4);
+        }
+
+        :root .has-theme-palette5-background-color {
+            background-color: var(--global-palette5);
+        }
+
+        :root .has-theme-palette5-color {
+            color: var(--global-palette5);
+        }
+
+        :root .has-theme-palette6-background-color {
+            background-color: var(--global-palette6);
+        }
+
+        :root .has-theme-palette6-color {
+            color: var(--global-palette6);
+        }
+
+        :root .has-theme-palette7-background-color {
+            background-color: var(--global-palette7);
+        }
+
+        :root .has-theme-palette7-color {
+            color: var(--global-palette7);
+        }
+
+        :root .has-theme-palette8-background-color {
+            background-color: var(--global-palette8);
+        }
+
+        :root .has-theme-palette8-color {
+            color: var(--global-palette8);
+        }
+
+        :root .has-theme-palette9-background-color {
+            background-color: var(--global-palette9);
+        }
+
+        :root .has-theme-palette9-color {
+            color: var(--global-palette9);
+        }
+
+        body {
+            background: var(--global-palette8);
+        }
+
+        body,
+        input,
+        select,
+        optgroup,
+        textarea {
+            font-weight: 400;
+            font-size: 17px;
+            line-height: 1.6;
+            font-family: var(--global-body-font-family);
+            color: var(--global-palette4);
+        }
+
+        .content-bg,
+        body.content-style-unboxed .site {
+            background: var(--global-palette9);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--global-heading-font-family);
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 1.5;
+            color: var(--global-palette3);
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 28px;
+            line-height: 1.5;
+            color: var(--global-palette3);
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 1.5;
+            color: var(--global-palette3);
+        }
+
+        h4 {
+            font-weight: 700;
+            font-size: 22px;
+            line-height: 1.5;
+            color: var(--global-palette4);
+        }
+
+        h5 {
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--global-palette4);
+        }
+
+        h6 {
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--global-palette5);
+        }
+
+        .entry-hero .kadence-breadcrumbs {
+            max-width: 1290px;
+        }
+
+        .site-container,
+        .site-header-row-layout-contained,
+        .site-footer-row-layout-contained,
+        .entry-hero-layout-contained,
+        .comments-area,
+        .alignfull>.wp-block-cover__inner-container,
+        .alignwide>.wp-block-cover__inner-container {
+            max-width: var(--global-content-width);
+        }
+
+        .content-width-narrow .content-container.site-container,
+        .content-width-narrow .hero-container.site-container {
+            max-width: var(--global-content-narrow-width);
+        }
+
+        @media all and (min-width: 1520px) {
+            .wp-site-blocks .content-container .alignwide {
+                margin-left: -115px;
+                margin-right: -115px;
+                width: unset;
+                max-width: unset;
+            }
+        }
+
+        @media all and (min-width: 1102px) {
+            .content-width-narrow .wp-site-blocks .content-container .alignwide {
+                margin-left: -130px;
+                margin-right: -130px;
+                width: unset;
+                max-width: unset;
+            }
+        }
+
+        .content-style-boxed .wp-site-blocks .entry-content .alignwide {
+            margin-left: -2rem;
+            margin-right: -2rem;
+        }
+
+        @media all and (max-width: 1024px) {
+            .content-style-boxed .wp-site-blocks .entry-content .alignwide {
+                margin-left: -2rem;
+                margin-right: -2rem;
+            }
+        }
+
+        @media all and (max-width: 767px) {
+            .content-style-boxed .wp-site-blocks .entry-content .alignwide {
+                margin-left: -1.5rem;
+                margin-right: -1.5rem;
+            }
+        }
+
+        .content-area {
+            margin-top: 5rem;
+            margin-bottom: 5rem;
+        }
+
+        @media all and (max-width: 1024px) {
+            .content-area {
+                margin-top: 3rem;
+                margin-bottom: 3rem;
+            }
+        }
+
+        @media all and (max-width: 767px) {
+            .content-area {
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        .entry-content-wrap {
+            padding: 2rem;
+        }
+
+        @media all and (max-width: 1024px) {
+            .entry-content-wrap {
+                padding: 2rem;
+            }
+        }
+
+        @media all and (max-width: 767px) {
+            .entry-content-wrap {
+                padding: 1.5rem;
+            }
+        }
+
+        .entry.single-entry {
+            box-shadow: 0px 15px 15px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .entry.loop-entry {
+            box-shadow: 0px 15px 15px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .loop-entry .entry-content-wrap {
+            padding: 2rem;
+        }
+
+        @media all and (max-width: 1024px) {
+            .loop-entry .entry-content-wrap {
+                padding: 2rem;
+            }
+        }
+
+        @media all and (max-width: 767px) {
+            .loop-entry .entry-content-wrap {
+                padding: 1.5rem;
+            }
+        }
+
+        .primary-sidebar.widget-area .widget {
+            margin-bottom: 1.5em;
+            color: var(--global-palette4);
+        }
+
+        .primary-sidebar.widget-area .widget-title {
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--global-palette3);
+        }
+
+        button,
+        .button,
+        .wp-block-button__link,
+        input[type="button"],
+        input[type="reset"],
+        input[type="submit"],
+        .fl-button,
+        .elementor-button-wrapper .elementor-button {
+            box-shadow: 0px 0px 0px -7px rgba(0, 0, 0, 0);
+        }
+
+        button:hover,
+        button:focus,
+        button:active,
+        .button:hover,
+        .button:focus,
+        .button:active,
+        .wp-block-button__link:hover,
+        .wp-block-button__link:focus,
+        .wp-block-button__link:active,
+        input[type="button"]:hover,
+        input[type="button"]:focus,
+        input[type="button"]:active,
+        input[type="reset"]:hover,
+        input[type="reset"]:focus,
+        input[type="reset"]:active,
+        input[type="submit"]:hover,
+        input[type="submit"]:focus,
+        input[type="submit"]:active,
+        .elementor-button-wrapper .elementor-button:hover,
+        .elementor-button-wrapper .elementor-button:focus,
+        .elementor-button-wrapper .elementor-button:active {
+            box-shadow: 0px 15px 25px -7px rgba(0, 0, 0, 0.1);
+        }
+
+        @media all and (min-width: 1025px) {
+            .transparent-header .entry-hero .entry-hero-container-inner {
+                padding-top: 80px;
+            }
+        }
+
+        @media all and (max-width: 1024px) {
+            .mobile-transparent-header .entry-hero .entry-hero-container-inner {
+                padding-top: 80px;
+            }
+        }
+
+        @media all and (max-width: 767px) {
+            .mobile-transparent-header .entry-hero .entry-hero-container-inner {
+                padding-top: 80px;
+            }
+        }
+
+        .site-middle-footer-inner-wrap {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            grid-column-gap: 30px;
+            grid-row-gap: 30px;
+        }
+
+        .site-middle-footer-inner-wrap .widget {
+            margin-bottom: 30px;
+        }
+
+        .site-middle-footer-inner-wrap .site-footer-section:not(:last-child):after {
+            right: calc(-30px / 2);
+        }
+
+        .site-top-footer-inner-wrap {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            grid-column-gap: 30px;
+            grid-row-gap: 30px;
+        }
+
+        .site-top-footer-inner-wrap .widget {
+            margin-bottom: 30px;
+        }
+
+        .site-top-footer-inner-wrap .site-footer-section:not(:last-child):after {
+            right: calc(-30px / 2);
+        }
+
+        .site-bottom-footer-inner-wrap {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            grid-column-gap: 30px;
+        }
+
+        .site-bottom-footer-inner-wrap .widget {
+            margin-bottom: 30px;
+        }
+
+        .site-bottom-footer-inner-wrap .site-footer-section:not(:last-child):after {
+            right: calc(-30px / 2);
+        }
+
+        .footer-social-wrap .footer-social-inner-wrap {
+            font-size: 1em;
+            gap: 0.3em;
+        }
+
+        .site-footer .site-footer-wrap .site-footer-section .footer-social-wrap .footer-social-inner-wrap .social-button {
+            border: 2px none transparent;
+            border-radius: 3px;
+        }
+
+        #colophon .footer-navigation .footer-menu-container>ul>li>a {
+            padding-left: calc(1.2em / 2);
+            padding-right: calc(1.2em / 2);
+            color: var(--global-palette5);
+        }
+
+        #colophon .footer-navigation .footer-menu-container>ul li a:hover {
+            color: var(--global-palette-highlight);
+        }
+
+        #colophon .footer-navigation .footer-menu-container>ul li.current-menu-item>a {
+            color: var(--global-palette3);
+        }
+
+        .entry-hero.page-hero-section .entry-header {
+            min-height: 200px;
+        }
+
+        /* Kadence Header CSS */
+
+        .wp-site-blocks #mobile-header {
+            display: block;
+        }
+
+        .wp-site-blocks #main-header {
+            display: none;
+        }
+
+        @media all and (min-width: 600px) {
+            .wp-site-blocks #mobile-header {
+                display: none;
+            }
+            .wp-site-blocks #main-header {
+                display: block;
+            }
+        }
+
+        @media all and (max-width: 599px) {
+            .mobile-transparent-header #masthead {
+                position: absolute;
+                left: 0px;
+                right: 0px;
+                z-index: 100;
+            }
+            .kadence-scrollbar-fixer.mobile-transparent-header #masthead {
+                right: var(--scrollbar-offset, 0);
+            }
+            .mobile-transparent-header #masthead,
+            .mobile-transparent-header .site-top-header-wrap .site-header-row-container-inner,
+            .mobile-transparent-header .site-main-header-wrap .site-header-row-container-inner,
+            .mobile-transparent-header .site-bottom-header-wrap .site-header-row-container-inner {
+                background: transparent;
+            }
+            .site-header-row-tablet-layout-fullwidth,
+            .site-header-row-tablet-layout-standard {
+                padding: 0px;
+            }
+        }
+
+        @media all and (min-width: 600px) {
+            .transparent-header #masthead {
+                position: absolute;
+                left: 0px;
+                right: 0px;
+                z-index: 100;
+            }
+            .transparent-header.kadence-scrollbar-fixer #masthead {
+                right: var(--scrollbar-offset, 0);
+            }
+            .transparent-header #masthead,
+            .transparent-header .site-top-header-wrap .site-header-row-container-inner,
+            .transparent-header .site-main-header-wrap .site-header-row-container-inner,
+            .transparent-header .site-bottom-header-wrap .site-header-row-container-inner {
+                background: transparent;
+            }
+        }
+
+        .site-branding a.brand img {
+            max-width: 200px;
+        }
+
+        .site-branding a.brand img.svg-logo-image {
+            width: 200px;
+        }
+
+        .site-branding {
+            padding: 0px 0px 0px 0px;
+        }
+
+        #masthead,
+        #masthead .kadence-sticky-header.item-is-fixed:not(.item-at-start):not(.site-header-row-container),
+        #masthead .kadence-sticky-header.item-is-fixed:not(.item-at-start)>.site-header-row-container-inner {
+            background: #ffffff;
+        }
+
+        .site-main-header-inner-wrap {
+            min-height: 80px;
+        }
+
+        .site-top-header-inner-wrap {
+            min-height: 0px;
+        }
+
+        .site-bottom-header-inner-wrap {
+            min-height: 0px;
+        }
+
+        .header-navigation[class*="header-navigation-style-underline"] .header-menu-container.primary-menu-container>ul>li>a:after {
+            width: calc( 100% - 1.2em);
+        }
+
+        .main-navigation .primary-menu-container>ul>li.menu-item>a {
+            padding-left: calc(1.2em / 2);
+            padding-right: calc(1.2em / 2);
+            padding-top: 3.03em;
+            padding-bottom: 3.03em;
+            color: var(--global-palette5);
+        }
+
+        .main-navigation .primary-menu-container>ul>li.menu-item>.dropdown-nav-special-toggle {
+            right: calc(1.2em / 2);
+        }
+
+        .main-navigation .primary-menu-container>ul li.menu-item>a {
+            font-style: normal;
+            font-weight: normal;
+            font-size: 18px;
+            font-family: var(--global-primary-nav-font-family);
+        }
+
+        .main-navigation .primary-menu-container>ul>li.menu-item>a:hover {
+            color: var(--global-palette-highlight);
+        }
+
+        .main-navigation .primary-menu-container>ul>li.menu-item.current-menu-item>a {
+            color: var(--global-palette3);
+        }
+
+        .header-navigation[class*="header-navigation-style-underline"] .header-menu-container.secondary-menu-container>ul>li>a:after {
+            width: calc( 100% - 1.2em);
+        }
+
+        .secondary-navigation .secondary-menu-container>ul>li.menu-item>a {
+            padding-left: calc(1.2em / 2);
+            padding-right: calc(1.2em / 2);
+            padding-top: 0.6em;
+            padding-bottom: 0.6em;
+            color: var(--global-palette5);
+        }
+
+        .secondary-navigation .primary-menu-container>ul>li.menu-item>.dropdown-nav-special-toggle {
+            right: calc(1.2em / 2);
+        }
+
+        .secondary-navigation .secondary-menu-container>ul>li.menu-item>a:hover {
+            color: var(--global-palette-highlight);
+        }
+
+        .secondary-navigation .secondary-menu-container>ul>li.menu-item.current-menu-item>a {
+            color: var(--global-palette3);
+        }
+
+        .header-navigation .header-menu-container ul ul.sub-menu,
+        .header-navigation .header-menu-container ul ul.submenu {
+            background: var(--global-palette3);
+            box-shadow: 0px 2px 13px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-navigation .header-menu-container ul ul li.menu-item,
+        .header-menu-container ul.menu>li.kadence-menu-mega-enabled>ul>li.menu-item>a {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-navigation .header-menu-container ul ul li.menu-item>a {
+            width: 200px;
+            padding-top: 1em;
+            padding-bottom: 1em;
+            color: var(--global-palette8);
+            font-size: 12px;
+        }
+
+        .header-navigation .header-menu-container ul ul li.menu-item>a:hover {
+            color: var(--global-palette9);
+            background: var(--global-palette4);
+        }
+
+        .header-navigation .header-menu-container ul ul li.menu-item.current-menu-item>a {
+            color: var(--global-palette9);
+            background: var(--global-palette4);
+        }
+
+        .mobile-toggle-open-container .menu-toggle-open {
+            color: var(--global-palette5);
+            padding: 0.4em 0.6em 0.4em 0.6em;
+            font-size: 14px;
+        }
+
+        .mobile-toggle-open-container .menu-toggle-open.menu-toggle-style-bordered {
+            border: 1px solid currentColor;
+        }
+
+        .mobile-toggle-open-container .menu-toggle-open .menu-toggle-icon {
+            font-size: 20px;
+        }
+
+        .mobile-toggle-open-container .menu-toggle-open:hover,
+        .mobile-toggle-open-container .menu-toggle-open:focus {
+            color: var(--global-palette-highlight);
+        }
+
+        .mobile-navigation ul li {
+            font-size: 14px;
+        }
+
+        .mobile-navigation ul li a {
+            padding-top: 1em;
+            padding-bottom: 1em;
+        }
+
+        .mobile-navigation ul li>a,
+        .mobile-navigation ul li.menu-item-has-children>.drawer-nav-drop-wrap {
+            color: var(--global-palette8);
+        }
+
+        .mobile-navigation ul li.current-menu-item>a,
+        .mobile-navigation ul li.current-menu-item.menu-item-has-children>.drawer-nav-drop-wrap {
+            color: var(--global-palette-highlight);
+        }
+
+        .mobile-navigation ul li.menu-item-has-children .drawer-nav-drop-wrap,
+        .mobile-navigation ul li:not(.menu-item-has-children) a {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-navigation:not(.drawer-navigation-parent-toggle-true) ul li.menu-item-has-children .drawer-nav-drop-wrap button {
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #mobile-drawer .drawer-header .drawer-toggle {
+            padding: 0.6em 0.15em 0.6em 0.15em;
+            font-size: 24px;
+        }
+
+        #main-header .header-button {
+            border: 2px none transparent;
+            box-shadow: 0px 0px 0px -7px rgba(0, 0, 0, 0);
+        }
+
+        #main-header .header-button:hover {
+            box-shadow: 0px 15px 25px -7px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-social-wrap .header-social-inner-wrap {
+            font-size: 1em;
+            gap: 0.3em;
+        }
+
+        .header-social-wrap .header-social-inner-wrap .social-button {
+            border: 2px none transparent;
+            border-radius: 3px;
+        }
+
+        .header-mobile-social-wrap .header-mobile-social-inner-wrap {
+            font-size: 1em;
+            gap: 0.3em;
+        }
+
+        .header-mobile-social-wrap .header-mobile-social-inner-wrap .social-button {
+            border: 2px none transparent;
+            border-radius: 3px;
+        }
+
+        .search-toggle-open-container .search-toggle-open {
+            color: var(--global-palette5);
+        }
+
+        .search-toggle-open-container .search-toggle-open.search-toggle-style-bordered {
+            border: 1px solid currentColor;
+        }
+
+        .search-toggle-open-container .search-toggle-open .search-toggle-icon {
+            font-size: 1em;
+        }
+
+        .search-toggle-open-container .search-toggle-open:hover,
+        .search-toggle-open-container .search-toggle-open:focus {
+            color: var(--global-palette-highlight);
+        }
+
+        #search-drawer .drawer-inner {
+            background: rgba(9, 12, 16, 0.97);
+        }
+
+        .mobile-header-button-wrap .mobile-header-button-inner-wrap .mobile-header-button {
+            border: 2px none transparent;
+            box-shadow: 0px 0px 0px -7px rgba(0, 0, 0, 0);
+        }
+
+        .mobile-header-button-wrap .mobile-header-button-inner-wrap .mobile-header-button:hover {
+            box-shadow: 0px 15px 25px -7px rgba(0, 0, 0, 0.1);
+        }
+
+        /*# sourceURL=kadence-global-inline-css */
+    </style>
+    <link rel='stylesheet' id='kadence-rtl-css' href='wp-content/themes/kadence/assets/css/rtl.min.css?ver=1.1.31' media='all' />
+    <link rel='stylesheet' id='kadence-header-css' href='wp-content/themes/kadence/assets/css/header.min.css?ver=1.1.31' media='all' />
+    <link rel='stylesheet' id='kadence-content-css' href='wp-content/themes/kadence/assets/css/content.min.css?ver=1.1.31' media='all' />
+    <link rel='stylesheet' id='kadence-footer-css' href='wp-content/themes/kadence/assets/css/footer.min.css?ver=1.1.31' media='all' />
+    <style id='rocket-lazyload-inline-css'>
+        .rll-youtube-player {
+            position: relative;
+            padding-bottom: 56.23%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .rll-youtube-player:focus-within {
+            outline: 2px solid currentColor;
+            outline-offset: 5px;
+        }
+
+        .rll-youtube-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background: 0 0
+        }
+
+        .rll-youtube-player img {
+            bottom: 0;
+            display: block;
+            left: 0;
+            margin: auto;
+            max-width: 100%;
+            width: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            border: none;
+            height: auto;
+            -webkit-transition: .4s all;
+            -moz-transition: .4s all;
+            transition: .4s all
+        }
+
+        .rll-youtube-player img:hover {
+            -webkit-filter: brightness(75%)
+        }
+
+        .rll-youtube-player .play {
+            height: 100%;
+            width: 100%;
+            left: 0;
+            top: 0;
+            position: absolute;
+            background: url(wp-content/plugins/wp-rocket/assets/img/youtube.png) no-repeat center;
+            background-color: transparent !important;
+            cursor: pointer;
+            border: none;
+        }
+
+        .wp-embed-responsive .wp-has-aspect-ratio .rll-youtube-player {
+            position: absolute;
+            padding-bottom: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0
+        }
+
+        /*# sourceURL=rocket-lazyload-inline-css */
+    </style>
+    <script type="rocketlazyloadscript" data-rocket-src="wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-src="wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" defer></script>
+    <link rel="https://api.w.org/" href="wp-json/" />
+    <link rel="alternate" title="JSON" type="application/json" href="wp-json/wp/v2/pages/1145" />
+    <link rel="EditURI" type="application/rsd+xml" title="RSD" href="xmlrpc.php?rsd" />
+    <link rel='shortlink' href='?p=1145' />
+    <meta name="generator" content="Site Kit by Google 1.116.0" />
+    <meta name="google-site-verification" content="ZJuKWhymiXbuG8U703eInvdH3HnZK11HdhjktJTtG2A" />
+
+    <!-- Google Tag Manager -->
+    <script type="rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-PLDTM89');
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta name="generator" content="Elementor 3.18.3; features: e_dom_optimization, e_optimized_assets_loading, additional_custom_breakpoints, block_editor_assets_optimize, e_image_loading_optimization; settings: css_print_method-external, google_font-enabled, font_display-auto">
+    <!-- Call Now Button 1.3.8 (https://callnowbutton.com) [renderer:cloud, id:domain_61a87e44_925d_46fb_b6b7_997bb3b05fbe]-->
+    <script type="rocketlazyloadscript" data-cnb-version="1.3.8" data-rocket-type="text/javascript" async="async" data-rocket-src="https://user.callnowbutton.com/domain_61a87e44_925d_46fb_b6b7_997bb3b05fbe.js"></script>
+    <link rel="preload" href="wp-content/fonts/cairo/SLXVc1nY6HkvangtZmpcWmhzfH5lWWgcRiyS.woff2" as="font" type="font/woff2" crossorigin>
+    <link data-minify="1" rel='stylesheet' id='kadence-fonts-css' href='wp-content/cache/min/1/wp-content/fonts/01007267c6c135d94327b19b6c529a86.css?ver=1677775743' media='all' />
+    <link rel="icon" href="wp-content/uploads/2020/03/cropped-5e6bb69647fb6-1-32x32.png" sizes="32x32" />
+    <link rel="icon" href="wp-content/uploads/2020/03/cropped-5e6bb69647fb6-1-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="wp-content/uploads/2020/03/cropped-5e6bb69647fb6-1-180x180.png" />
+    <meta name="msapplication-TileImage" content="wp-content/uploads/2020/03/cropped-5e6bb69647fb6-1-270x270.png" />
+    <style id="wp-custom-css">
+        .entry-hero.page-hero-section .entry-header {
+            min-height: 120px;
+        }
+    </style>
+    <noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript></head>
+
+<body class="rtl wp-singular page-template-default page page-id-1145 wp-custom-logo wp-embed-responsive wp-theme-kadence footer-on-bottom animate-body-popup hide-focus-outline link-style-standard content-title-style-above content-width-normal content-style-boxed content-vertical-padding-hide non-transparent-header mobile-non-transparent-header kadence-elementor-colors elementor-default elementor-kit-1275">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLDTM89"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="wrapper" class="site wp-site-blocks">
+        <a class="skip-link screen-reader-text scroll-ignore" href="#main">Skip to content</a>
+        <header id="masthead" class="site-header" role="banner" itemtype="https://schema.org/WPHeader" itemscope>
+            <div id="main-header" class="site-header-wrap">
+                <div class="site-header-inner-wrap">
+                    <div class="site-header-upper-wrap">
+                        <div class="site-header-upper-inner-wrap">
+                            <div class="site-main-header-wrap site-header-row-container site-header-focus-item site-header-row-layout-standard" data-section="kadence_customizer_header_main">
+                                <div class="site-header-row-container-inner">
+                                    <div class="site-container">
+                                        <div class="site-main-header-inner-wrap site-header-row site-header-row-has-sides site-header-row-center-column">
+                                            <div class="site-header-main-section-left site-header-section site-header-section-left">
+                                                <div class="site-header-item site-header-focus-item" data-section="title_tagline">
+                                                    <div class="site-branding branding-layout-standard site-brand-logo-only"><a class="brand has-logo-image" href="" rel="home" aria-label="دكتورعمر الطحان استشاري القلب والأوعية الدموية"><img width="150" height="100" src="wp-content/uploads/2021/03/cropped-120705607_621623031849633_184207542486653161_n-e1635046681539.png" class="custom-logo" alt="دكتورعمر الطحان استشاري القلب والأوعية الدموية" decoding="async" /></a></div>
+                                                </div>
+                                                <!-- data-section="title_tagline" -->
+                                                <div class="site-header-main-section-left-center site-header-section site-header-section-left-center">
+                                                </div>
+                                            </div>
+                                            <div class="site-header-main-section-center site-header-section site-header-section-center">
+                                                <div class="site-header-item site-header-focus-item site-header-item-main-navigation header-navigation-layout-stretch-false header-navigation-layout-fill-stretch-false" data-section="kadence_customizer_primary_navigation">
+                                                    <nav id="site-navigation" class="main-navigation header-navigation nav--toggle-sub header-navigation-style-standard header-navigation-dropdown-animation-none" role="navigation" aria-label="Primary Navigation">
+                                                        <div class="primary-menu-container header-menu-container">
+                                                            <ul id="primary-menu" class="menu">
+                                                                <li id="menu-item-1406" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1406"><a href="../index.html">الرئيسية</a></li>
+                                                                <li id="menu-item-1122" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1122"><a href="../د-عمر-الطحان/index.html">د.عمر الطحان</a></li>
+                                                                <li id="menu-item-1179" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1179"><a href="#">الشهادات المحلية والدولية</a></li>
+                                                                <li id="menu-item-1142" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-1142"><a href="#"><span class="nav-drop-title-wrap">أمراض القلب والشرايين<span class="dropdown-nav-toggle"><span class="kadence-svg-iconset svg-baseline"><svg aria-hidden="true" class="kadence-svg-icon kadence-arrow-down-svg" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Expand</title><path d="M5.293 9.707l6 6c0.391 0.391 1.024 0.391 1.414 0l6-6c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+				</svg></span></span></span></a>
+                                                                  <ul class="sub-menu">
+                                                                        <li id="menu-item-1158"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1158">
+                                                                            <a
+                                                                                href="../القسطرة القلبية/index.html">القسطرة
+                                                                                القلبية</a></li>
+                                                                        <li id="menu-item-1159"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1159">
+                                                                            <a
+                                                                                href="../اضطربات القلب/index.html">اضطراب
+                                                                                ضربات القلب</a></li>
+                                                                        <li id="menu-item-1160"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1160">
+                                                                            <a
+                                                                                href="../امراض صمامات القلب/index.html">أمراض
+                                                                                صمامات القلب</a></li>
+                                                                        <li id="menu-item-1163"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1163">
+                                                                            <a
+                                                                                href="../جلطات القلب/index.html">جلطات
+                                                                                القلب</a></li>
+                                                                        <li id="menu-item-1199"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1199">
+                                                                            <a
+                                                                                href="../تضخم عضلة القلب/index.html ">تضخم
+                                                                                عضلة القلب</a></li>
+                                                                        <li id="menu-item-1200"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1200">
+                                                                            <a
+                                                                                href="../جلطة الاوردة العميقة/index.html">جلطة
+                                                                                الأوردة العميقة</a></li>
+                                                                        <li id="menu-item-1161"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1161">
+                                                                            <a
+                                                                                href="../الذبذبة الاذنية/index.html">الذبذبة
+                                                                                الأذينية</a></li>
+                                                                        <li id="menu-item-1162"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1162">
+                                                                            <a
+                                                                                href="./index.html">الذبحة
+                                                                                الصدرية</a></li>
+                                                                        <li id="menu-item-1157"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1157">
+                                                                            <a
+                                                                                href="../التاهيل/index.html">التأهيل
+                                                                                بعد عملية القلب المفتوح</a></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li id="menu-item-1379" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1379"><a href="#"><span class="nav-drop-title-wrap">مقالات هامة<span class="dropdown-nav-toggle"><span class="kadence-svg-iconset svg-baseline"><svg aria-hidden="true" class="kadence-svg-icon kadence-arrow-down-svg" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Expand</title><path d="M5.293 9.707l6 6c0.391 0.391 1.024 0.391 1.414 0l6-6c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+				</svg></span></span></span></a>
+                                                                   <ul class="sub-menu">
+                                                                        <li id="menu-item-1380"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1380">
+                                                                            <a
+                                                                                href="../مقالات هامة/افضل-دكتور-في-مصر-الجديدة/index.html">افضل
+                                                                                دكتور قلب في مصر الجديدة 2025</a></li>
+                                                                        <li id="menu-item-1391"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-post menu-item-1391">
+                                                                            <a
+                                                                                href="../مقالات هامة/دكتور-قلب-ممتاز-في-القاهرة/index.html">دكتور
+                                                                                قلب ممتاز في القاهرة احجز الآن</a></li>
+                                                                        <li id="menu-item-1381"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1381">
+                                                                            <a
+                                                                                href="../مقالات هامة/افضل-دكتور-قلب-في-التجمع-الخامس/index.html">افضل
+                                                                                دكتور قلب في التجمع الخامس</a></li>
+                                                                        <li id="menu-item-1398"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-post menu-item-1398">
+                                                                            <a
+                                                                                href="../مقالات هامة/احسن-دكتور-قلب-واوعية-دموية-في-القاهرة/index.html">احسن
+                                                                                دكتور قلب واوعية دموية في القاهرة</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li id="menu-item-1121"
+                                                                    class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1121">
+                                                                    <a href="../اتصل بنا/index.html">إتصل بنا</a></li>  </ul>
+                                                        </div>
+                                                    </nav>
+                                                    <!-- #site-navigation -->
+                                                </div>
+                                                <!-- data-section="primary_navigation" -->
+                                            </div>
+                                            <div class="site-header-main-section-right site-header-section site-header-section-right">
+                                                <div class="site-header-main-section-right-center site-header-section site-header-section-right-center">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mobile-header" class="site-mobile-header-wrap">
+                <div class="site-header-inner-wrap">
+                    <div class="site-header-upper-wrap">
+                        <div class="site-header-upper-inner-wrap">
+                            <div class="site-main-header-wrap site-header-focus-item site-header-row-layout-standard site-header-row-tablet-layout-default site-header-row-mobile-layout-default ">
+                                <div class="site-header-row-container-inner">
+                                    <div class="site-container">
+                                        <div class="site-main-header-inner-wrap site-header-row site-header-row-has-sides site-header-row-no-center">
+                                            <div class="site-header-main-section-left site-header-section site-header-section-left">
+                                                <div class="site-header-item site-header-focus-item" data-section="title_tagline">
+                                                    <div class="site-branding mobile-site-branding branding-layout-standard branding-tablet-layout-inherit site-brand-logo-only branding-mobile-layout-inherit"><a class="brand has-logo-image" href="" rel="home" aria-label="دكتورعمر الطحان استشاري القلب والأوعية الدموية"><img width="150" height="100" src="wp-content/uploads/2021/03/cropped-120705607_621623031849633_184207542486653161_n-e1635046681539.png" class="custom-logo" alt="دكتورعمر الطحان استشاري القلب والأوعية الدموية" decoding="async" /></a></div>
+                                                </div>
+                                                <!-- data-section="title_tagline" -->
+                                            </div>
+                                            <div class="site-header-main-section-right site-header-section site-header-section-right">
+                                                <div class="site-header-item site-header-focus-item site-header-item-navgation-popup-toggle" data-section="kadence_customizer_mobile_trigger">
+                                                    <div class="mobile-toggle-open-container">
+                                                        <button id="mobile-toggle" class="menu-toggle-open drawer-toggle menu-toggle-style-default" aria-label="Open menu" data-toggle-target="#mobile-drawer" data-toggle-body-class="showing-popup-drawer-from-right" aria-expanded="false" data-set-focus=".menu-toggle-close">
+						<span class="menu-toggle-icon"><span class="kadence-svg-iconset"><svg aria-hidden="true" class="kadence-svg-icon kadence-menu-svg" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Toggle Menu</title><path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z"></path>
+				</svg></span></span>
+		</button>
+                                                    </div>
+                                                </div>
+                                                <!-- data-section="mobile_trigger" -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- #masthead -->
+
+        <div id="inner-wrap" class="wrap hfeed kt-clear">
+            <section class="entry-hero page-hero-section entry-hero-layout-standard">
+                <div class="entry-hero-container-inner">
+                    <div class="hero-section-overlay"></div>
+                    <div class="hero-container site-container">
+                        <header class="entry-header page-title title-align-inherit title-tablet-align-inherit title-mobile-align-inherit">
+                            <h1 class="entry-title">الذبحة الصدرية</h1>
+                        </header>
+                        <!-- .entry-header -->
+                    </div>
+                </div>
+            </section>
+            <!-- .entry-hero -->
+            <div id="primary" class="content-area">
+                <div class="content-container site-container">
+                    <main id="main" class="site-main" role="main">
+                        <div class="content-wrap">
+                            <article id="post-1145" class="entry content-bg single-entry post-1145 page type-page status-publish hentry">
+                                <div class="entry-content-wrap">
+
+                                    <div class="entry-content single-content">
+                                        <div id="ez-toc-container" class="ez-toc-v2_0_76 ez-toc-wrap-right counter-hierarchy ez-toc-counter-rtl ez-toc-grey ez-toc-container-direction">
+                                            <div class="ez-toc-title-container">
+                                                <p class="ez-toc-title" style="cursor:inherit">عناوين المقالة</p>
+                                                <span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span>
+                                                <span
+                                                    class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg>
+                                                    <svg
+                                                        style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny">
+                                                        <path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"
+                                                        />
+                                                        </svg>
+                                                        </span>
+                                                        </span>
+                                                        </span>
+                                                        </a>
+                                                        </span>
+                                            </div>
+                                            <nav>
+                                                <ul class='ez-toc-list ez-toc-list-level-1 '>
+                                                    <li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="#%D9%85%D8%A7_%D9%87%D9%8A_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9%D8%9F">ما هي الذبحة الصدرية؟</a>
+                                                        <ul class='ez-toc-list-level-3'>
+                                                            <li class='ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="#%D8%A3%D9%86%D9%88%D8%A7%D8%B9_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9">أنواع الذبحة الصدرية</a></li>
+                                                            <li
+                                                                class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="#%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9">أسباب الذبحة الصدرية</a></li>
+                                                    <li
+                                                        class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="#%D8%A3%D8%B9%D8%B1%D8%A7%D8%B6_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9">أعراض الذبحة الصدرية</a></li>
+                                                        <li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-5" href="#%D9%85%D8%A7_%D9%87%D9%8A_%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9_%D8%A8%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9%D8%9F">ما هي العوامل المساعدة على الإصابة بالذبحة الصدرية؟</a></li>
+                                                        <li
+                                                            class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-6" href="#%D9%83%D9%8A%D9%81%D9%8A%D8%A9_%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9">كيفية تشخيص الذبحة الصدرية</a>
+                                                            <ul
+                                                                class='ez-toc-list-level-4'>
+                                                                <li class='ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-7" href="#%D9%82%D8%AF_%D8%AA%D9%83%D9%88%D9%86_%D8%A3%D9%8A%D8%B6%D8%A7_%D8%A8%D8%AD%D8%A7%D8%AC%D8%A9_%D8%A7%D9%84%D9%89_%D9%81%D8%AD%D8%B5_%D8%A7%D9%84%D8%A5%D8%AC%D9%87%D8%A7%D8%AF_%D9%88%D8%A7%D9%84%D8%B0%D9%8A_%D9%8A%D9%85%D9%83%D9%86_%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85_%D8%A8%D9%87_%D8%B9%D9%86_%D8%B7%D8%B1%D9%8A%D9%82">قد تكون أيضا بحاجة الى فحص الإجهاد والذي يمكن القيام به عن طريق:</a></li>
+                                                                </ul>
+                                                                </li>
+                                                                <li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-8" href="#%D9%83%D9%8A%D9%81%D9%8A%D8%A9_%D8%B9%D9%84%D8%A7%D8%AC_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9">كيفية علاج الذبحة الصدرية</a>
+                                                                    <ul
+                                                                        class='ez-toc-list-level-4'>
+                                                                        <li class='ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-9" href="#%D9%86%D9%85%D8%B7_%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8_%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9">نمط وأسلوب الحياة:</a></li>
+                                                                        <li class='ez-toc-page-1 ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-10" href="#%D8%AA%D8%B9%D8%A7%D8%B7%D9%8A_%D8%A8%D8%B9%D8%B6_%D8%A3%D9%86%D9%88%D8%A7%D8%B9_%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9">تعاطي بعض أنواع الأدوية:</a></li>
+                                                                        <li
+                                                                            class='ez-toc-page-1 ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-11" href="#%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC_%D8%A7%D9%84%D8%AA%D8%AF%D8%A7%D8%AE%D9%84%D9%8A_%D9%84%D8%B9%D9%84%D8%A7%D8%AC_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9">العلاج التداخلي لعلاج الذبحة الصدرية:</a></li>
+                                                </ul>
+                                                </li>
+                                                <li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-12" href="#%D9%85%D8%A7_%D9%87%D9%8A_%D8%A7%D9%84%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%85%D8%AF%D9%89_%D8%A7%D9%84%D8%B7%D9%88%D9%8A%D9%84_%D9%84%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5_%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D9%86_%D8%A8%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9%D8%9F">ما هي التوقعات على المدى الطويل للأشخاص المصابين بالذبحة الصدرية؟</a></li>
+                                                </ul>
+                                                </li>
+                                                </ul>
+                                            </nav>
+                                        </div>
+                                        <h2 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D9%85%D8%A7_%D9%87%D9%8A_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9%D8%9F"></span><span style="color: #ff0000;"><strong>ما هي الذبحة الصدرية؟</strong></span>
+                                            <span
+                                                class="ez-toc-section-end"></span>
+                                        </h2>
+                                        <p dir="rtl" style="text-align: right;">الذبحة الصدرية هي نوع من الألم في الصدر والذي ينتج من قلة تدفق الدم الى القلب. نقص تدفق الدم الى القلب يعني أن عضلة القلب لا تحصل على القدر الكافي من الأكسجين.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D8%A3%D9%86%D9%88%D8%A7%D8%B9_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9"></span><span style="color: #3366ff;"><strong>أنواع الذبحة الصدرية</strong></span>
+                                            <span
+                                                class="ez-toc-section-end"></span>
+                                        </h3>
+                                        <p dir="rtl" style="text-align: right;">الذبحة الصدرية المستقرة هي أكثر أنواع الذبحات شيوعا. هذا النوع هو الذي يحدث مع المجهود البدني أو الضغوط العصبية النفسية أو العاطفية.</p>
+                                        <p dir="rtl" style="text-align: right;">الذبحة الصدرية غير المستقرة هي نوع أخر من الذبحات الصدرية. تحدث بشكل مفاجئ وتزداد سوء مع مرور الوقت. في النهاية قد تؤدي الى حدوث جلطات في القلب أو أزمات قلبية.</p>
+                                        <p dir="rtl" style="text-align: right;">على الرغم من أن الذبحة الصدرية المستقرة تكون أقل خطورة من الذبحة الصدرية غير المستقرة إلا أنها يمكن أن تكون مؤلمة وغير مريحة. كلا النوعين من الذبحات عادة ما يكون علامة من علامات حالة مرضية أساسية في القلب لذا فهو
+                                            من المهم للغاية اللجوء للطبيب في أقرب وقت ممكن بمجرد ظهور الأعراض.</p>
+                                        <p dir="rtl" style="text-align: right;">الذبحة الصدرية هي شكل يمكن التنبؤ به من الألم في الصدر. يمكنك دائما تتبع شكل الألم بناء على ما كنت تفعله عندما أحسست بالألم في الصدر. تتبع الذبحة الصدرية يمكن أن يساعد في التعامل مع الأعراض بشكل أكثر سهولة.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9"></span><span style="color: #3366ff;"><strong>أسباب الذبحة الصدرية</strong></span>
+                                            <span
+                                                class="ez-toc-section-end"></span>
+                                        </h3>
+                                        <p dir="rtl" style="text-align: right;">الذبحة الصدرية تحدث عندما لا تتلقى عضلة القلب القدر الكافي لها من الأكسجين الذي تكون بحاجة له لكي تؤدي وظيفتها بشكل سليم. القلب يعمل بشكل أكبر عند ممارسة التمرينات الرياضية أو عند التعرض للضغوط النفسية العصبية أو
+                                            العاطفية.</p>
+                                        <p dir="rtl" style="text-align: right;">بعض العوامل المحددة مثل ضيق الشرايين يمكن أن يمنع القلب من الحصول على مزيد من الأكسجين. الشرايين يمكن أن تصاب بالضيق نتيجة تجمع وتكون الترسيبات المكونة من الدهون والكوليسترول والكالسيوم وبعض المواد الأخرى في داخل
+                                            الشريان وعلى جدرانه الداخلية. الجلطات الدموية يمكنها أيضا التسبب في انسداد الشرايين وتقليل تدفق الدماء الغنية بالأكسجين الى عضلة القلب.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D8%A3%D8%B9%D8%B1%D8%A7%D8%B6_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9"></span><span style="color: #3366ff;"><strong>أعراض الذبحة الصدرية</strong></span>
+                                            <span
+                                                class="ez-toc-section-end"></span>
+                                        </h3>
+                                        <p dir="rtl" style="text-align: right;">الإحساس المؤلم الذي يحدث أثناء نوبة الذبحة الصدرية غالبا ما يتم وصفه على أنه ضغط أو امتلاء في مركز ومنتصف الصدر. الألم يمكن الإحساس به مثل العصر العكسي للصدر أو مثل وجود حمل ثقيل على الصدر. الألم قد ينتشر من الصدر
+                                            الى الرقبة والذراعين والكتفين.</p>
+                                        <p dir="rtl" style="text-align: right;"><strong><span style="color: #ff6600;">أثناء نوبة الذبحة الصدرية يمكن أيضا المعاناة من:</span></strong></p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>حدوث قصور في عملية التنفس.</li>
+                                            <li>الغثيان.</li>
+                                            <li>التعب والاجهاد.</li>
+                                            <li>الدوخة والدوار.</li>
+                                            <li>العرق الغزير.</li>
+                                            <li>القلق والاضطراب.</li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">الذبحة الصدرية عادة ما تحدث بعد قيامك بإجهاد نفسك بدنيا بشكل كبير. الأعراض تميل لأن تكون مؤقتة وتستمر لنحو خمسة عشر دقيقة في معظم الحالات. هذا يكون مختلفا عن الذبحة الصدرية الغير مستقرة والتي قد يكون فيها اللم مستمرا
+                                            وأكثر شدة.</p>
+                                        <p dir="rtl" style="text-align: right;">يمكن حدوث نوبات من الذبحات الصدرية في أي وقت من اليوم. لكن مع ذلك يكون الشخص أكثر عرضة للإصابة بالذبحات الصدرية أثناء فترة النهار.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D9%85%D8%A7_%D9%87%D9%8A_%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9_%D8%A8%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9%D8%9F"></span>
+                                            <span
+                                                style="color: #ff0000;"><strong>ما هي العوامل المساعدة على الإصابة بالذبحة الصدرية؟</strong></span><span class="ez-toc-section-end"></span></h3>
+                                        <p dir="rtl" style="text-align: right;"><strong><span style="color: #ff6600;">العوامل المساعدة على الإصابة بالذبحة الصدرية تشمل:</span></strong></p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>الوزن الزائد.</li>
+                                            <li>وجود تاريخ مرضي لأمراض القلب.</li>
+                                            <li>ارتفاع مستويات الكوليسترول في الدم.</li>
+                                            <li>ارتفاع ضغط الدم.</li>
+                                            <li>الإصابة بمرض السكر.</li>
+                                            <li>التدخين.</li>
+                                            <li>عدم ممارسة التمرينات الرياضية.</li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">الوجبات الكبيرة والمجهود البدني العنيف والطقس المتطرف سواء بالبرودة أو الحرارة من العوامل التي يمكن أيضا أن تحفز حدوث الذبحة الصدرية في بعض الحالات.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D9%83%D9%8A%D9%81%D9%8A%D8%A9_%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9"></span><span style="color: #3366ff;"><strong>كيفية تشخيص الذبحة الصدرية</strong></span>
+                                            <span
+                                                class="ez-toc-section-end"></span>
+                                        </h3>
+                                        <p dir="rtl" style="text-align: right;"><strong><span style="color: #ff6600;">سوف يقوم الطبيب بالسؤال عن تاريخك المرضي والقيام ببعض الفحوصات لتشخيص الذبحة الصدرية. الفحوصات يمكن أن تشمل:</span></strong></p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>الرسم الكهربائي للقلب ويتم فيه قياس النشاط الكهربائي للقلب وتقييم انتظام ضربات القلب.</li>
+                                            <li>الأشعة المقطعية بالصبغة على الشرايين التاجية وهي نوع من أنواع الفحوص التشخيصية والتي تسمح للطبيب المعالج برؤية الشرايين التاجية وقياس تدفق الدم الى القلب.</li>
+                                            <li>موجات صوتية على القلب للاطمئنان على عضلة كفاءة عضلة القلب.</li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">هذه الفحوصات يمكنها تحديد مدى كفاءة القلب في القيام بوظيفته بشكل سليم وإن كان هناك أية شرايين مسدودة.</p>
+                                        <h4 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D9%82%D8%AF_%D8%AA%D9%83%D9%88%D9%86_%D8%A3%D9%8A%D8%B6%D8%A7_%D8%A8%D8%AD%D8%A7%D8%AC%D8%A9_%D8%A7%D9%84%D9%89_%D9%81%D8%AD%D8%B5_%D8%A7%D9%84%D8%A5%D8%AC%D9%87%D8%A7%D8%AF_%D9%88%D8%A7%D9%84%D8%B0%D9%8A_%D9%8A%D9%85%D9%83%D9%86_%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85_%D8%A8%D9%87_%D8%B9%D9%86_%D8%B7%D8%B1%D9%8A%D9%82"></span>
+                                            <span
+                                                style="color: #ff6600;">قد تكون أيضا بحاجة الى فحص الإجهاد والذي يمكن القيام به عن طريق:</span><span class="ez-toc-section-end"></span></h4>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>رسم قلب كهربائي بالمجهود.</li>
+                                            <li>موجات صوتية على القلب بالمجهود الدوائي.</li>
+                                            <li>مسح ذري على عضلة القلب.</li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;"> خلال هذا الفحص يقوم الطبيب المعالج بمراقبة انتظام ضربات القلب والتنفس أثناء ممارسة التمرينات الرياضية. هذا النوع من الفحوصات يمكن من خلاله تحديد إن كانت الأنشطة البدنية تحفز الأعراض.</p>
+                                        <p dir="rtl" style="text-align: right;">في بعض الحالات قد يقوم الطبيب بطلب بعض تحاليل الدم لقياس مستوى الكوليسترول في الدم وبعض أنواع البروتينات. المستويات المرتفعة لبعض أنواع البروتينات في الدم يمكن ان تزيد من فرص الإصابة بأمراض القلب.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D9%83%D9%8A%D9%81%D9%8A%D8%A9_%D8%B9%D9%84%D8%A7%D8%AC_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9"></span><span style="color: #3366ff;"><strong>كيفية علاج الذبحة الصدرية</strong></span>
+                                            <span
+                                                class="ez-toc-section-end"></span>
+                                        </h3>
+                                        <p dir="rtl" style="text-align: right;">علاج الذبحة الصدرية يتضمن التغييرات في نمط وأسلوب الحياة والأدوية أو أيضا عن طريق العلاج التداخلي. عادة ما يمكن توقع توقيت حدوث الألم لذلك يكون لتقليل المجهود البدني دور في التعامل مع الألم في الصدر. قم بمناقشة
+                                            النشاط البدني الروتيني لك والنظام الغذائي المعتاد مع الطبيب لتحديد كيفية ضبط نمط وأسلوب الحياة بشكل آمن.</p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>
+                                                <h4><span class="ez-toc-section" id="%D9%86%D9%85%D8%B7_%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8_%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9"></span><span style="color: #339966;"><strong>نمط وأسلوب الحياة:</strong></span>
+                                                    <span
+                                                        class="ez-toc-section-end"></span>
+                                                </h4>
+                                            </li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">بعض التعديلات على نمط وأسلوب الحياة   يمكن أن تساعد في الوقاية من حدوث نوبات لاحقة من الذبحة الصدرية. هذه التغييرات قد تشمل الانتظام في ممارسة التمرينات الرياضية بشكل منتظم واتباع نظام غذائي صحي غني بالحبوب الكاملة
+                                            والفواكه والخضروات. يجب أيضا التوقف عن التدخين في حال كونك مدخن.</p>
+                                        <p dir="rtl" style="text-align: right;">هذه العادات يمكن أيضا ان تقلل من فرص الإصابة بالمراض المزمنة مثل مرض السكر وارتفاع مستويات الكوليسترول في الدم وارتفاع ضغط الدم. هذه الحالات المرضية يمكنها ان تؤثر في الذبحة الصدرية وقد تؤدي في النهاية الى أمراض
+                                            القلب.</p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>
+                                                <h4><span class="ez-toc-section" id="%D8%AA%D8%B9%D8%A7%D8%B7%D9%8A_%D8%A8%D8%B9%D8%B6_%D8%A3%D9%86%D9%88%D8%A7%D8%B9_%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9"></span><span style="color: #339966;"><strong>تعاطي بعض أنواع الأدوية:</strong></span>
+                                                    <span
+                                                        class="ez-toc-section-end"></span>
+                                                </h4>
+                                            </li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">الأدوية ومنها النيتروجلسرين تخفف الألم الناتج عن الذبحة الصدرية بفاعلية. سوف يقوم الطبيب المعالج بوصف الجرعة المطلوب تعاطيها من النيتروجلسرين عند حدوث نوبة الذبحة الصدرية.</p>
+                                        <p dir="rtl" style="text-align: right;">قد تكون بحاجة الى تعاطي نوع أخر من الأدوية لعلاج الحالة المرضية الرئيسية التي تساهم في حدوث الذبحة الصدرية مثل ارتفاع ضغط الدم وارتفاع مستوى الكوليسترول في الدم أو مرض السكر. قم بإخبار الطبيب المعالج في حالة معاناتك
+                                            من أي حالة مرضية من هذه الحالات. الطبيب المعالج قد يقوم بوصف بعض الأدوية المعينة والتي يمكن أن تساعد في تثبيت ضغط الدم ومستوى الكوليسترول في الدم ومستويات السكر في الدم. ذلك سوف يقلل من فرص التعرض لنوبات لاحقة
+                                            من الذبحة الصدرية.</p>
+                                        <p dir="rtl" style="text-align: right;">الطبيب المعالج قد يقوم أيضا بوصف بعض الأدوية التي تزيد من سيولة الدم لمنع تجلط الدم وهو أحد العوامل المساهمة في حدوث الذبحة الصدرية.</p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>
+                                                <h4><span class="ez-toc-section" id="%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC_%D8%A7%D9%84%D8%AA%D8%AF%D8%A7%D8%AE%D9%84%D9%8A_%D9%84%D8%B9%D9%84%D8%A7%D8%AC_%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9"></span>
+                                                    <span
+                                                        style="color: #339966;"><strong>العلاج التداخلي لعلاج الذبحة الصدرية:</strong></span><span class="ez-toc-section-end"></span></h4>
+                                            </li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">يتم غالبا وفي معظم الحالات عن طريق إجراء قسطرة تشخيصية لتحديد أماكن الانسداد والضيق بالشرايين التاجية ثم قسطرة علاجية (في نفس الوقت) لعلاج الذبحة الصدرية. خلال هذا الإجراء يقم استشاري القلب والقسطرة المعالج بوضع
+                                            بالون صغير داخل الشريان. هذا البالون يتم نفخه لتوسعة الشريان ثم يتم بعدها ادخال دعامة. الدعامة يتم وضعها بشكل دائم داخل الشريان للمحافظة على بقاء الشريان مفتوحا.</p>
+                                        <p dir="rtl" style="text-align: right;">في بعض الأحيان الشرايين المسدودة قد تكون بحاجة لإصلاح جراحي للوقاية من حدوث الألم في الصدر. عملية القلب المفتوح قد يتم القيام بها للقيام بعملية تحويل مسار الشريان التاجي. هذه العملية قد تكون أمرا ضروريا بالنسبة
+                                            للأشخاص المصابين بأمراض الشرايين التاجية.</p>
+                                        <h3 dir="rtl" style="text-align: right;"><span class="ez-toc-section" id="%D9%85%D8%A7_%D9%87%D9%8A_%D8%A7%D9%84%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%85%D8%AF%D9%89_%D8%A7%D9%84%D8%B7%D9%88%D9%8A%D9%84_%D9%84%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5_%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D9%86_%D8%A8%D8%A7%D9%84%D8%B0%D8%A8%D8%AD%D8%A9_%D8%A7%D9%84%D8%B5%D8%AF%D8%B1%D9%8A%D8%A9%D8%9F"></span>
+                                            <span
+                                                style="color: #ff0000;"><strong>ما هي التوقعات على المدى الطويل للأشخاص المصابين بالذبحة الصدرية؟</strong></span><span class="ez-toc-section-end"></span></h3>
+                                        <p dir="rtl" style="text-align: right;"><strong><span style="color: #ff6600;">التوقعات بالنسبة للأشخاص المصابين بالذبحة الصدرية بشكل عام تكون جيدة. الحالة غالبا ما تتحسن مع استخدام الأدوية. القيام ببعض التغييرات المحددة في نمط وأسلوب الحياة يمكن أيضا أن تمنع زيادة سوء الأعراض. ذلك قد يشمل:</span></strong></p>
+                                        <ul dir="rtl" style="text-align: right;">
+                                            <li>المحافظة على وزن صحي.</li>
+                                            <li>ممارسة التمرينات الرياضية بشكل منتظم.</li>
+                                            <li>التوقف عن أو تجنب التدخين.</li>
+                                            <li>الالتزام بنظام غذائي صحي غني بالحبوب الكاملة والخضروات والفواكه.</li>
+                                        </ul>
+                                        <p dir="rtl" style="text-align: right;">قد تستمر في حالة صراع مع الألم في الصدر في حالة عدم القدرة على الانتقال الى نمط حياة أكثر صحية. كما قد تزيد أيضا فرص الإصابة بمشاكل أو أمراض أخرى في القلب. المضاعفات الممكنة للذبحة الصدرية تشمل الأزمات القلبية أو
+                                            جلطات القلب أو الموت المفاجئ نتيجة اضطراب ضربات القلب والذبحة الصدرية غير المستقرة. هذه المضاعفات قد تحدث في حالة ترك الذبحة الصدرية بدون علاج.</p>
+                                        <p dir="rtl" style="text-align: right;">من المهم للغاية اللجوء للطبيب في أقرب وقت ممكن عند ظهور والمعاناة من أي عرض من أعراض الذبحة الصدرية.</p>
+                                    </div>
+                                    <!-- .entry-content -->
+                                </div>
+                            </article>
+                            <!-- #post-1145 -->
+
+                        </div>
+                    </main>
+                    <!-- #main -->
+                </div>
+            </div>
+            <!-- #primary -->
+        </div>
+        <!-- #inner-wrap -->
+        <footer id="colophon" class="site-footer" role="contentinfo">
+            <div class="site-footer-wrap">
+                <div class="site-bottom-footer-wrap site-footer-row-container site-footer-focus-item site-footer-row-layout-standard site-footer-row-tablet-layout-default site-footer-row-mobile-layout-default" data-section="kadence_customizer_footer_bottom">
+                    <div class="site-footer-row-container-inner">
+                        <div class="site-container">
+                            <div class="site-bottom-footer-inner-wrap site-footer-row site-footer-row-columns-1 site-footer-row-column-layout-row site-footer-row-tablet-column-layout-default site-footer-row-mobile-column-layout-row ft-ro-dir-row ft-ro-collapse-normal ft-ro-t-dir-default ft-ro-m-dir-default ft-ro-lstyle-plain">
+                                <div class="site-footer-bottom-section-1 site-footer-section footer-section-inner-items-1">
+
+                                    <div class="footer-widget-area site-info site-footer-focus-item content-align-default content-tablet-align-default content-mobile-align-default content-valign-default content-tablet-valign-default content-mobile-valign-default" data-section="kadence_customizer_footer_html">
+                                        <div class="footer-widget-area-inner site-info-inner">
+                                            <div class="footer-html inner-link-style-normal">
+                                                <div class="footer-html-inner">
+                                                    <p>الحقوق محفوظة © دكتورعمر الطحان استشاري القلب والأوعية الدموية 2026</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- .site-info -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- #colophon -->
+
+    </div>
+    <!-- #wrapper -->
+
+    <script type="rocketlazyloadscript">document.documentElement.style.setProperty('--scrollbar-offset', window.innerWidth - document.documentElement.clientWidth + 'px' );</script>
+    <script type="speculationrules">
+        {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/kadence/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch,
+        .no-prefetch a"}}]},"eagerness":"conservative"}]}
+    </script>
+    <!-- Default Statcounter code for dr fouad
+https://dr-fouad.com -->
+    <script type="text/javascript">
+        var sc_project = 12824798;
+        var sc_invisible = 1;
+        var sc_security = "31bc8714";
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/12824798/0/31bc8714/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+    <!-- End of Statcounter Code -->
+    <div id="mobile-drawer" class="popup-drawer popup-drawer-layout-sidepanel popup-drawer-animation-fade popup-drawer-side-right" data-drawer-target-string="#mobile-drawer">
+        <div class="drawer-overlay" data-drawer-target-string="#mobile-drawer"></div>
+        <div class="drawer-inner">
+            <div class="drawer-header">
+                <button class="menu-toggle-close drawer-toggle" aria-label="Close menu" data-toggle-target="#mobile-drawer" data-toggle-body-class="showing-popup-drawer-from-right" aria-expanded="false" data-set-focus=".menu-toggle-open">
+					<span class="toggle-close-bar"></span>
+					<span class="toggle-close-bar"></span>
+				</button>
+            </div>
+            <div class="drawer-content mobile-drawer-content content-align-left content-valign-top">
+                <div class="site-header-item site-header-focus-item site-header-item-mobile-navigation mobile-navigation-layout-stretch-false" data-section="kadence_customizer_mobile_navigation">
+                    <nav id="mobile-site-navigation" class="mobile-navigation drawer-navigation drawer-navigation-parent-toggle-false" role="navigation" aria-label="Primary Mobile Navigation">
+                        <div class="mobile-menu-container drawer-menu-container">
+                            <ul id="mobile-menu" class="menu has-collapse-sub-nav">
+                                <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1406"><a href="../index.html">الرئيسية</a></li>
+                                <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1122"><a href="../د.عمر الطحان/index.html">د.عمر الطحان</a></li>
+                                <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1179"><a href="#">الشهادات المحلية والدولية</a></li>
+                                <li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-1142">
+                                    <div class="drawer-nav-drop-wrap"><a href="#">أمراض القلب والشرايين</a><button class="drawer-sub-toggle" data-toggle-duration="10" data-toggle-target="#mobile-menu .menu-item-1142 &gt; .sub-menu" aria-expanded="false"><span class="screen-reader-text">Expand child menu</span><span class="kadence-svg-iconset"><svg aria-hidden="true" class="kadence-svg-icon kadence-arrow-down-svg" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Expand</title><path d="M5.293 9.707l6 6c0.391 0.391 1.024 0.391 1.414 0l6-6c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+				</svg></span></button></div>
+                                  <ul class="sub-menu">
+                                                                        <li id="menu-item-1158"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1158">
+                                                                            <a href="../القسطرة القلبية/index.html">القسطرة
+                                                                                القلبية</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1159"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1159">
+                                                                            <a href="../اضطربات القلب/index.html">اضطراب
+                                                                                ضربات القلب</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1160"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1160">
+                                                                            <a href="../امراض صمامات القلب/index.html">أمراض
+                                                                                صمامات القلب</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1163"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1163">
+                                                                            <a href="../جلطات القلب/index.html">جلطات
+                                                                                القلب</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1199"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1199">
+                                                                            <a href="../تضخم عضلة القلب/index.html ">تضخم
+                                                                                عضلة القلب</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1200"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1200">
+                                                                            <a
+                                                                                href="../جلطة الاوردة العميقة/index.html">جلطة
+                                                                                الأوردة العميقة</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1161"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1161">
+                                                                            <a href="../الذبذبة الاذنية/index.html">الذبذبة
+                                                                                الأذينية</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1162"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1162">
+                                                                            <a href="./index.html">الذبحة
+                                                                                الصدرية</a>
+                                                                        </li>
+                                                                        <li id="menu-item-1157"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1157">
+                                                                            <a href="../التاهيل/index.html">التأهيل
+                                                                                بعد عملية القلب المفتوح</a>
+                                                                        </li>
+                                                                    </ul>
+                                </li>
+                                <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1379">
+                                    <div class="drawer-nav-drop-wrap"><a href="#">مقالات هامة</a><button class="drawer-sub-toggle" data-toggle-duration="10" data-toggle-target="#mobile-menu .menu-item-1379 &gt; .sub-menu" aria-expanded="false"><span class="screen-reader-text">Expand child menu</span><span class="kadence-svg-iconset"><svg aria-hidden="true" class="kadence-svg-icon kadence-arrow-down-svg" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Expand</title><path d="M5.293 9.707l6 6c0.391 0.391 1.024 0.391 1.414 0l6-6c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+				</svg></span></button></div>
+                                     <ul class="sub-menu">
+                                                                        <li id="menu-item-1380"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1380">
+                                                                            <a
+                                                                                href="../مقالات هامة/افضل-دكتور-في-مصر-الجديدة/index.html">افضل
+                                                                                دكتور قلب في مصر الجديدة 2025</a></li>
+                                                                        <li id="menu-item-1391"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-post menu-item-1391">
+                                                                            <a
+                                                                                href="../مقالات هامة/دكتور-قلب-ممتاز-في-القاهرة/index.html">دكتور
+                                                                                قلب ممتاز في القاهرة احجز الآن</a></li>
+                                                                        <li id="menu-item-1381"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1381">
+                                                                            <a
+                                                                                href="../مقالات هامة/افضل-دكتور-قلب-في-التجمع-الخامس/index.html">افضل
+                                                                                دكتور قلب في التجمع الخامس</a></li>
+                                                                        <li id="menu-item-1398"
+                                                                            class="menu-item menu-item-type-post_type menu-item-object-post menu-item-1398">
+                                                                            <a
+                                                                                href="../مقالات هامة/احسن-دكتور-قلب-واوعية-دموية-في-القاهرة/index.html">احسن
+                                                                                دكتور قلب واوعية دموية في القاهرة</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li id="menu-item-1121"
+                                                                    class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1121">
+                                                                    <a href="../اتصل بنا/index.html">إتصل بنا</a></li>  </ul>
+                        </div>
+                    </nav>
+                    <!-- #site-navigation -->
+                </div>
+                <!-- data-section="mobile_navigation" -->
+            </div>
+        </div>
+    </div>
+    <script type="rocketlazyloadscript" data-minify="1" data-rocket-src="wp-content/cache/min/1/wp-content/plugins/structured-content/dist/app.build.js?ver=1681915688" id="structured-content-frontend-js" defer></script>
+    <script id="ez-toc-scroll-scriptjs-js-extra">
+        var eztoc_smooth_local = {
+            "scroll_offset": "30",
+            "add_request_uri": "",
+            "add_self_reference_link": ""
+        };
+        //# sourceURL=ez-toc-scroll-scriptjs-js-extra
+    </script>
+    <script type="rocketlazyloadscript" data-rocket-src="wp-content/plugins/easy-table-of-contents/assets/js/smooth_scroll.min.js?ver=2.0.76" id="ez-toc-scroll-scriptjs-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-src="wp-content/plugins/easy-table-of-contents/vendor/js-cookie/js.cookie.min.js?ver=2.2.1" id="ez-toc-js-cookie-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-src="wp-content/plugins/easy-table-of-contents/vendor/sticky-kit/jquery.sticky-kit.min.js?ver=1.9.2" id="ez-toc-jquery-sticky-kit-js" defer></script>
+    <script id="ez-toc-js-js-extra">
+        var ezTOC = {
+            "smooth_scroll": "1",
+            "visibility_hide_by_default": "",
+            "scroll_offset": "30",
+            "fallbackIcon": "\u003Cspan class=\"\"\u003E\u003Cspan class=\"eztoc-hide\" style=\"display:none;\"\u003EToggle\u003C/span\u003E\u003Cspan class=\"ez-toc-icon-toggle-span\"\u003E\u003Csvg style=\"fill: #999;color:#999\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"\u003E\u003Cpath d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"\u003E\u003C/path\u003E\u003C/svg\u003E\u003Csvg style=\"fill: #999;color:#999\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"\u003E\u003Cpath d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"/\u003E\u003C/svg\u003E\u003C/span\u003E\u003C/span\u003E",
+            "chamomile_theme_is_on": ""
+        };
+        //# sourceURL=ez-toc-js-js-extra
+    </script>
+    <script type="rocketlazyloadscript" data-rocket-src="wp-content/plugins/easy-table-of-contents/assets/js/front.min.js?ver=2.0.76-1763049181" id="ez-toc-js-js" defer></script>
+    <script type="rocketlazyloadscript" id="rocket-browser-checker-js-after">
+        "use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i
+        <props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0, "value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return
+            function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance
+            instanceof Constructor))throw new TypeError( "Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return
+            _createClass(RocketBrowserCompatibilityChecker,[{key: "_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener( "test",null,options),window.removeEventListener(
+            "test",null,options)}catch(err){self.passiveSupported=!1}}},{key: "initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return
+            Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key: "isDataSaverModeOn",value:function(){return "connection"in navigator&&!0===navigator.connection.saveData}},{key:
+            "supportsLinkPrefetch",value:function(){var elem=document.createElement( "link");return elem.relList&&elem.relList.supports&&elem.relList.supports( "prefetch")&&window.IntersectionObserver&& "isIntersecting"in IntersectionObserverEntry.prototype}},{key:
+            "isSlowConnection",value:function(){return "connection"in navigator&& "effectiveType"in navigator.connection&&( "2g"===navigator.connection.effectiveType|| "slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}(); //# sourceURL=rocket-browser-checker-js-after
+            </script>
+            <script id="rocket-preload-links-js-extra">
+                var RocketPreloadLinksConfig = {
+                    "excludeUris": "/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/",
+                    "usesTrailingSlash": "1",
+                    "imageExt": "jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php",
+                    "fileExt": "jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm",
+                    "siteUrl": "https://dr-fouad.com",
+                    "onHoverDelay": "100",
+                    "rateThrottle": "3"
+                };
+                //# sourceURL=rocket-preload-links-js-extra
+            </script>
+            <script type="rocketlazyloadscript" id="rocket-preload-links-js-after">
+                (function() { "use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function
+                i(e,t){for(var n=0;n
+                <t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0, "value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function
+                    i(e,t){if(!(e instanceof t))throw new TypeError( "Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return
+                    e(n,[{key: "init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris, "i"),images:RegExp( ".("+this.config.imageExt+
+                    ")$", "i"),fileExt:RegExp( ".("+this.config.fileExt+ ")$", "i")},this._initListeners(this))}},{key: "_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener( "mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener(
+                    "mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener( "touchstart",e.listener.bind(e),e.listenerOptions)}},{key: "listener",value:function(e){var t=e.target.closest( "a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case
+                    "mousedown":case "touchstart":this._addPrefetchLink(n);break;case "mouseover":this._earlyPrefetch(t,n, "mouseout")}}},{key: "_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return
+                    i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return
+                    this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void
+                    0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return
+                    this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return
+                    this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof
+                    RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run(); }()); //# sourceURL=rocket-preload-links-js-after
+            </script>
+            <script id="kadence-navigation-js-extra">
+                var kadenceConfig = {
+                    "screenReader": {
+                        "expand": "Expand child menu",
+                        "collapse": "Collapse child menu"
+                    },
+                    "breakPoints": {
+                        "desktop": "600",
+                        "tablet": 768
+                    },
+                    "scrollOffset": "0"
+                };
+                //# sourceURL=kadence-navigation-js-extra
+            </script>
+            <script type="rocketlazyloadscript" data-rocket-src="wp-content/themes/kadence/assets/js/navigation.min.js?ver=1.1.31" id="kadence-navigation-js" async></script>
+            <script type="rocketlazyloadscript" data-rocket-src="wp-content/plugins/wp-rocket/assets/js/heartbeat.js?ver=3.15.6" id="heartbeat-js" defer></script>
+            <script>
+                window.lazyLoadOptions = {
+                    elements_selector: "iframe[data-lazy-src]",
+                    data_src: "lazy-src",
+                    data_srcset: "lazy-srcset",
+                    data_sizes: "lazy-sizes",
+                    class_loading: "lazyloading",
+                    class_loaded: "lazyloaded",
+                    threshold: 300,
+                    callback_loaded: function(element) {
+                        if (element.tagName === "IFRAME" && element.dataset.rocketLazyload == "fitvidscompatible") {
+                            if (element.classList.contains("lazyloaded")) {
+                                if (typeof window.jQuery != "undefined") {
+                                    if (jQuery.fn.fitVids) {
+                                        jQuery(element).parent().fitVids()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                };
+                window.addEventListener('LazyLoad::Initialized', function(e) {
+                    var lazyLoadInstance = e.detail.instance;
+                    if (window.MutationObserver) {
+                        var observer = new MutationObserver(function(mutations) {
+                            var image_count = 0;
+                            var iframe_count = 0;
+                            var rocketlazy_count = 0;
+                            mutations.forEach(function(mutation) {
+                                for (var i = 0; i < mutation.addedNodes.length; i++) {
+                                    if (typeof mutation.addedNodes[i].getElementsByTagName !== 'function') {
+                                        continue
+                                    }
+                                    if (typeof mutation.addedNodes[i].getElementsByClassName !== 'function') {
+                                        continue
+                                    }
+                                    images = mutation.addedNodes[i].getElementsByTagName('img');
+                                    is_image = mutation.addedNodes[i].tagName == "IMG";
+                                    iframes = mutation.addedNodes[i].getElementsByTagName('iframe');
+                                    is_iframe = mutation.addedNodes[i].tagName == "IFRAME";
+                                    rocket_lazy = mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');
+                                    image_count += images.length;
+                                    iframe_count += iframes.length;
+                                    rocketlazy_count += rocket_lazy.length;
+                                    if (is_image) {
+                                        image_count += 1
+                                    }
+                                    if (is_iframe) {
+                                        iframe_count += 1
+                                    }
+                                }
+                            });
+                            if (image_count > 0 || iframe_count > 0 || rocketlazy_count > 0) {
+                                lazyLoadInstance.update()
+                            }
+                        });
+                        var b = document.getElementsByTagName("body")[0];
+                        var config = {
+                            childList: !0,
+                            subtree: !0
+                        };
+                        observer.observe(b, config)
+                    }
+                }, !1)
+            </script>
+            <script data-no-minify="1" async src="wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
+            <script>
+                function lazyLoadThumb(e, alt) {
+                    var t = '<img fetchpriority="high" src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360">',
+                        a = '<button class="play" aria-label="play Youtube video"></button>';
+                    t = t.replace('alt=""', 'alt="' + alt + '"');
+                    return t.replace("ID", e) + a
+                }
+
+                function lazyLoadYoutubeIframe() {
+                    var e = document.createElement("iframe"),
+                        t = "ID?autoplay=1";
+                    t += 0 === this.parentNode.dataset.query.length ? '' : '&' + this.parentNode.dataset.query;
+                    e.setAttribute("src", t.replace("ID", this.parentNode.dataset.src)), e.setAttribute("frameborder", "0"), e.setAttribute("allowfullscreen", "1"), e.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"), this.parentNode.parentNode.replaceChild(e, this.parentNode)
+                }
+                document.addEventListener("DOMContentLoaded", function() {
+                    var e, t, p, a = document.getElementsByClassName("rll-youtube-player");
+                    for (t = 0; t < a.length; t++) e = document.createElement("div"), e.setAttribute("data-id", a[t].dataset.id), e.setAttribute("data-query", a[t].dataset.query), e.setAttribute("data-src", a[t].dataset.src), e.innerHTML = lazyLoadThumb(a[t].dataset.id, a[t].dataset.alt), a[t].appendChild(e), p = e.querySelector('.play'), p.onclick = lazyLoadYoutubeIframe
+                });
+            </script>
+            <script>
+                class RocketElementorAnimation {
+                    constructor() {
+                        this.deviceMode = document.createElement("span"), this.deviceMode.id = "elementor-device-mode-wpr", this.deviceMode.setAttribute("class", "elementor-screen-only"), document.body.appendChild(this.deviceMode)
+                    }
+                    _detectAnimations() {
+                        let t = getComputedStyle(this.deviceMode, ":after").content.replace(/"/g, "");
+                        this.animationSettingKeys = this._listAnimationSettingsKeys(t), document.querySelectorAll(".elementor-invisible[data-settings]").forEach(t => {
+                            const e = t.getBoundingClientRect();
+                            if (e.bottom >= 0 && e.top <= window.innerHeight) try {
+                                this._animateElement(t)
+                            } catch (t) {}
+                        })
+                    }
+                    _animateElement(t) {
+                        const e = JSON.parse(t.dataset.settings),
+                            i = e._animation_delay || e.animation_delay || 0,
+                            n = e[this.animationSettingKeys.find(t => e[t])];
+                        if ("none" === n) return void t.classList.remove("elementor-invisible");
+                        t.classList.remove(n), this.currentAnimation && t.classList.remove(this.currentAnimation), this.currentAnimation = n;
+                        let s = setTimeout(() => {
+                            t.classList.remove("elementor-invisible"), t.classList.add("animated", n), this._removeAnimationSettings(t, e)
+                        }, i);
+                        window.addEventListener("rocket-startLoading", function() {
+                            clearTimeout(s)
+                        })
+                    }
+                    _listAnimationSettingsKeys(t = "mobile") {
+                        const e = [""];
+                        switch (t) {
+                            case "mobile":
+                                e.unshift("_mobile");
+                            case "tablet":
+                                e.unshift("_tablet");
+                            case "desktop":
+                                e.unshift("_desktop")
+                        }
+                        const i = [];
+                        return ["animation", "_animation"].forEach(t => {
+                            e.forEach(e => {
+                                i.push(t + e)
+                            })
+                        }), i
+                    }
+                    _removeAnimationSettings(t, e) {
+                        this._listAnimationSettingsKeys().forEach(t => delete e[t]), t.dataset.settings = JSON.stringify(e)
+                    }
+                    static run() {
+                        const t = new RocketElementorAnimation;
+                        requestAnimationFrame(t._detectAnimations.bind(t))
+                    }
+                }
+                document.addEventListener("DOMContentLoaded", RocketElementorAnimation.run);
+            </script>
+</body>
+
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1770022887 -->
